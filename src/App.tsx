@@ -11,7 +11,6 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import BackgroundMusic from "@/components/BackgroundMusic";
 import SeoHead from "@/components/SeoHead";
-import ScrollProgress from "@/components/ScrollProgress";
 import { TreasureHuntProvider, SECRET_VAULT_ROUTE } from "@/components/TreasureHuntContext";
 import OwnerEditBar from "@/components/OwnerEditBar";
 import CommandPalette from "@/components/CommandPalette";
@@ -63,7 +62,6 @@ const App = () => (
             <TreasureHuntProvider>
               <SeoHead />
               <ScrollToTop />
-              <ScrollProgress />
               <CommandPalette />
               <ShellFrame>
                 <Toaster />
