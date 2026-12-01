@@ -63,7 +63,7 @@ export function ProfileEditor({ initialProfile, onSave, onNotify }: ProfileEdito
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">Home Hero &amp; Links</CardTitle>
           <Button type="submit" disabled={saving}>
             <Save className="w-4 h-4" />
@@ -167,7 +167,7 @@ export function ProfileEditor({ initialProfile, onSave, onNotify }: ProfileEdito
       </Card>
 
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4">
           <CardTitle className="uppercase text-lg">About Page Content</CardTitle>
         </CardHeader>
         <CardContent className="pt-6 space-y-4">

@@ -12,17 +12,19 @@ import {
   Linkedin,
   Mail,
   Server,
+  Terminal,
   Zap,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Nav from "@/components/Nav";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectDetailModal } from "@/components/ProjectDetailModal";
+import { AsciiLakesideCanvas } from "@/components/AsciiLakesideCanvas";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 import type { ProjectItem } from "@/data/projects";
 
 const FOCUS_ICONS = [Brain, Code2, Server];
-const CONFETTI_COLORS = ["bg-nb-yellow", "bg-nb-cyan", "bg-nb-lime", "bg-nb-pink", "bg-primary"];
+const CONFETTI_COLORS = ["bg-term-green", "bg-term-amber", "bg-term-cyan", "bg-term-rose", "bg-primary"];
 
 interface ConfettiBurst {
   id: number;
@@ -46,6 +48,7 @@ function formatISTTime(): string {
 }
 
 const Index = () => {
+  const navigate = useNavigate();
   const { content } = usePortfolioData();
   const { profile, projects } = content;
   const featuredProjects = projects.filter((project) => project.featured);
@@ -55,6 +58,12 @@ const Index = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [istTime, setIstTime] = useState<string>(() => formatISTTime());
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  // Interactive Mini Terminal State
+  const [cmdInput, setCmdInput] = useState("");
+  const [cmdLog, setCmdLog] = useState<string[]>([
+    "type 'help' or click a command below.",
+  ]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setIstTime(formatISTTime()), 30000);
@@ -94,74 +103,108 @@ const Index = () => {
     }
   };
 
-  const nameParts = profile.fullName.trim().split(" ");
-  const lastName = nameParts.length > 1 ? nameParts.pop() : "";
-  const firstNames = nameParts.join(" ");
+  const runTerminalCommand = (raw: string) => {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === "clear") {
+      setCmdLog([]);
+      setCmdInput("");
+      return;
+    }
+
+    let output: string[] = [];
+    if (cmd === "help") {
+      output = [
+        "commands: whoami | ls projects | about | resume | email | clear",
+      ];
+    } else if (cmd === "whoami") {
+      output = [
+        `${profile.fullName} (${profile.handle}) — ${profile.roleTitle}`,
+      ];
+    } else if (cmd === "ls" || cmd === "ls projects" || cmd === "projects") {
+      output = projects.map((p) => `  [${p.status || "LIVE"}] ${p.title}`);
+    } else if (cmd === "about") {
+      navigate("/about");
+      return;
+    } else if (cmd === "resume") {
+      navigate("/resume");
+      return;
+    } else if (cmd === "email") {
+      handleCopyEmail();
+      output = [`copied ${profile.email} to clipboard.`];
+    } else {
+      output = [`zsh: command not found: ${cmd}. try 'help'`];
+    }
+
+    setCmdLog((prev) => [...prev.slice(-4), `$ ${cmd}`, ...output]);
+    setCmdInput("");
+  };
 
   return (
     <div className="min-h-screen">
       <Nav />
 
-      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24 overflow-x-hidden">
-        {/* Neo-Brutalist Hero Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-8 sm:pb-10 animate-fade-in">
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 order-2 lg:order-1">
-            <div className="inline-block px-3 py-1 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+      <main
+        id="main-content"
+        className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-20 sm:pb-24 overflow-x-hidden"
+      >
+        {/* Terminal Hero + Interactive Shell + Procedural ASCII Studio */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start pb-6 sm:pb-8 animate-fade-in">
+          {/* Hero Identity (Row 1 Left on desktop, First on mobile) */}
+          <div className="lg:col-span-6 lg:col-start-1 min-w-0 space-y-4 order-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-card border border-border font-mono text-[11px] sm:text-xs font-bold uppercase text-primary">
+              <span className="w-2 h-2 bg-primary inline-block" />
               {profile.heroBadge}
             </div>
 
             <div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-foreground leading-[1.02] mb-3 break-words">
-                {firstNames}{" "}
-                {lastName && (
-                  <span className="inline-block bg-primary text-primary-foreground px-2 sm:px-2.5 py-0.5 border-2 border-foreground shadow-brutal-sm">
-                    {lastName}
-                  </span>
-                )}
+              <p className="font-mono text-xs text-muted-foreground mb-1">
+                $ cat ./identity.txt
+              </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-foreground leading-[1.05] mb-2 break-words">
+                {profile.fullName}
               </h1>
-              <p className="font-mono text-xs sm:text-base font-bold uppercase tracking-wider text-muted-foreground">
+              <p className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-primary">
                 {profile.roleTitle}
               </p>
             </div>
 
-            <p className="text-sm sm:text-lg leading-relaxed text-foreground/90 max-w-xl border-l-4 border-nb-cyan pl-3.5 sm:pl-4">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-xl border-l-2 border-primary pl-3.5 sm:pl-4">
               {profile.heroBio}
             </p>
 
             {/* Primary CTAs */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 pt-1">
               <Button asChild size="lg" className="col-span-2 sm:col-span-1">
                 <Link to="/projects">
-                  Explore Projects
+                  ./projects
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link to="/about">About Me</Link>
+                <Link to="/about">./about</Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
                 <Link to="/resume">
                   <FileText className="w-4 h-4" />
-                  Resume
+                  ./resume
                 </Link>
               </Button>
             </div>
 
-            {/* Social Links + Copy Email + Fun Vibe Button */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Links:
-              </span>
+            {/* Social Links + Copy Email + Vibe */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-card text-foreground font-mono text-xs font-bold uppercase nb-interactive hover:bg-nb-yellow hover:text-black"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-card text-foreground font-mono text-xs font-bold uppercase term-btn hover:text-primary"
                 aria-label="Copy email address"
                 title={`Copy ${profile.email}`}
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5 text-primary" />
                     Copied!
                   </>
                 ) : (
@@ -175,7 +218,7 @@ const Index = () => {
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 bg-card text-foreground nb-interactive hover:bg-nb-lime hover:text-black"
+                className="p-2 bg-card text-foreground term-btn hover:text-primary"
                 aria-label="GitHub"
                 title="GitHub"
               >
@@ -185,7 +228,7 @@ const Index = () => {
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 bg-card text-foreground nb-interactive hover:bg-nb-cyan hover:text-black"
+                className="p-2 bg-card text-foreground term-btn hover:text-primary"
                 aria-label="LinkedIn"
                 title="LinkedIn"
               >
@@ -196,16 +239,16 @@ const Index = () => {
                 <button
                   type="button"
                   onClick={triggerVibe}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-nb-pink text-black font-mono text-xs font-bold uppercase tracking-wider nb-interactive"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-muted text-foreground font-mono text-xs font-bold uppercase tracking-wider term-btn hover:text-primary"
                 >
-                  <Zap className="w-3.5 h-3.5" />
+                  <Zap className="w-3.5 h-3.5 text-term-amber" />
                   {currentVibe}
                 </button>
                 {bursts.map((piece) => (
                   <span
                     key={piece.id}
                     aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 top-1/2 w-2.5 h-2.5 border border-black nb-confetti-piece ${piece.color}`}
+                    className={`pointer-events-none absolute left-1/2 top-1/2 w-2.5 h-2.5 border border-border nb-confetti-piece ${piece.color}`}
                     style={
                       {
                         "--tx": piece.tx,
@@ -219,130 +262,155 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Framed Portrait Block */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
-            <div className="w-full max-w-[260px] sm:max-w-xs lg:max-w-sm border-[3px] border-foreground bg-card shadow-brutal-lg p-3">
-              <div className="flex items-center justify-between px-2.5 py-1.5 mb-3 bg-nb-yellow text-black border-2 border-foreground font-mono text-xs font-bold uppercase">
-                <span>{profile.handle}</span>
-                <span>SAMXIAO.IN</span>
-              </div>
-              <div className="border-2 border-foreground overflow-hidden bg-muted aspect-square">
-                <img
-                  src={profile.avatarUrl}
-                  alt={`${profile.fullName} (SAMXIAO)`}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] font-bold uppercase">
-                <div className="p-2 border-2 border-foreground bg-muted text-foreground text-center">
-                  {profile.collegeShort}
-                </div>
-                <div className="p-2 border-2 border-foreground bg-nb-lime text-black text-center">
-                  {profile.leadershipShort}
-                </div>
+          {/* Interactive Mini Terminal Shell (Tucked under Hero on desktop, Third on mobile) */}
+          <div className="lg:col-span-6 lg:col-start-1 min-w-0 order-3 lg:order-2 term-window overflow-hidden">
+            <div className="px-3 py-1.5 border-b border-border bg-muted/80 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1.5 font-bold text-primary">
+                <Terminal className="w-3.5 h-3.5" />
+                interactive shell
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {["whoami", "ls projects", "email", "help", "clear"].map((quick) => (
+                  <button
+                    key={quick}
+                    type="button"
+                    onClick={() => runTerminalCommand(quick)}
+                    className="px-2 py-0.5 bg-background border border-border text-[10px] font-bold text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                  >
+                    {quick}
+                  </button>
+                ))}
               </div>
             </div>
+            <div className="p-3 font-mono text-xs space-y-1 bg-background/60">
+              {cmdLog.map((line, i) => (
+                <div
+                  key={i}
+                  className={
+                    line.startsWith("$") ? "text-primary font-bold" : "text-muted-foreground"
+                  }
+                >
+                  {line}
+                </div>
+              ))}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runTerminalCommand(cmdInput);
+                }}
+                className="flex items-center gap-2 pt-1"
+              >
+                <span className="text-primary font-bold shrink-0">samxiao:~$</span>
+                <input
+                  type="text"
+                  value={cmdInput}
+                  onChange={(e) => setCmdInput(e.target.value)}
+                  placeholder="type command (e.g. help, ls projects, whoami)..."
+                  aria-label="Interactive terminal input"
+                  className="w-full bg-transparent text-foreground placeholder:text-muted-foreground/60 focus:outline-none text-xs"
+                />
+              </form>
+            </div>
+          </div>
+
+          {/* Right Column: Unified Procedural ASCII Studio (Spans both hero rows flush at top on desktop, Second on mobile) */}
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 min-w-0 order-2 lg:order-3">
+            <AsciiLakesideCanvas />
           </div>
         </section>
 
-        {/* Live Bento Stats Strip */}
+        {/* Live Telemetry Bento Strip */}
         <section
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-8 sm:pb-10 animate-fade-in"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-8 animate-fade-in"
           aria-label="Quick status"
         >
-          <div className="p-3 sm:p-4 border-2 border-foreground bg-card shadow-brutal-sm">
+          <div className="p-3 sm:p-4 term-window">
             <div className="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold uppercase text-muted-foreground mb-1">
-              <span>Local Time</span>
+              <span>SYS.TIME</span>
               <Clock className="w-3.5 h-3.5 text-primary" />
             </div>
-            <div className="font-display text-base sm:text-xl font-bold text-foreground">
-              {istTime} IST
-            </div>
+            <div className="text-base sm:text-lg font-bold text-foreground">{istTime} IST</div>
           </div>
-          <div className="p-3 sm:p-4 border-2 border-foreground bg-card shadow-brutal-sm">
+          <div className="p-3 sm:p-4 term-window">
             <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase text-muted-foreground mb-1">
-              Shipped Projects
+              PROJECTS
             </div>
-            <div className="font-display text-base sm:text-xl font-bold text-foreground">
-              {String(projects.length).padStart(2, "0")} Built
+            <div className="text-base sm:text-lg font-bold text-foreground">
+              {String(projects.length).padStart(2, "0")} Shipped
             </div>
           </div>
-          <div className="p-3 sm:p-4 border-2 border-foreground bg-card shadow-brutal-sm">
+          <div className="p-3 sm:p-4 term-window">
             <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase text-muted-foreground mb-1">
-              Focus
+              FOCUS
             </div>
-            <div className="font-display text-base sm:text-xl font-bold text-foreground">
-              AI &amp; Web Apps
-            </div>
+            <div className="text-base sm:text-lg font-bold text-foreground">AI &amp; Web Apps</div>
           </div>
-          <div className="p-3 sm:p-4 border-2 border-foreground bg-nb-lime text-black shadow-brutal-sm">
-            <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase mb-1">
-              Availability
+          <div className="p-3 sm:p-4 border border-primary/45 bg-primary/10">
+            <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase text-primary mb-1">
+              STATUS
             </div>
-            <div className="font-display text-base sm:text-xl font-bold">
-              Open for Roles
-            </div>
+            <div className="text-base sm:text-lg font-bold text-primary">Open for Roles</div>
           </div>
         </section>
 
-        {/* Marquee Ticker Strip */}
-        <div className="my-4 border-y-[3px] border-foreground bg-nb-yellow text-black overflow-hidden py-2.5 shadow-brutal-pop-sm hover-pause">
-          <div className="flex w-max animate-marquee font-mono text-xs font-bold uppercase tracking-widest">
+        {/* Tech Ticker Strip */}
+        <div className="my-4 border-y border-border bg-card overflow-hidden py-2.5 hover-pause">
+          <div className="flex w-max animate-marquee font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {[...profile.tickerItems, ...profile.tickerItems].map((item, idx) => (
               <span
                 key={`${item}-${idx}`}
                 className="mx-5 flex items-center gap-4 whitespace-nowrap"
               >
-                <span className="hover:underline underline-offset-4">{item}</span>
-                <span className="inline-block w-2 h-2 bg-black" />
+                <span className="hover:text-primary transition-colors">{item}</span>
+                <span className="text-primary">*</span>
               </span>
             ))}
           </div>
         </div>
 
         {/* Core Focus Areas */}
-        <section className="py-14 animate-fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="py-12 animate-fade-in">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <span className="inline-block px-2.5 py-0.5 mb-2 font-mono text-xs font-bold uppercase bg-nb-cyan text-black border-2 border-foreground shadow-brutal-sm">
-                Capabilities
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-foreground">
+              <p className="font-mono text-xs text-primary font-bold mb-1">
+                +---[ CAPABILITIES ]---+
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
                 What I Build
               </h2>
             </div>
-            <p className="text-sm text-muted-foreground max-w-md">
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
               Blending AI workflows with responsive frontend engineering and reliable backends.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {profile.focusAreas.map(({ tag, headerBg, title, description, stack }, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {profile.focusAreas.map(({ tag, title, description, stack }, idx) => {
               const Icon = FOCUS_ICONS[idx % FOCUS_ICONS.length];
               return (
                 <div
                   key={title}
-                  className="group nb-card-hover flex flex-col justify-between overflow-hidden"
+                  className="group term-window-hover flex flex-col justify-between overflow-hidden"
                 >
                   <div>
-                    <div
-                      className={`px-4 py-2.5 border-b-2 border-foreground font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between ${headerBg}`}
-                    >
+                    <div className="px-4 py-2 border-b border-border bg-muted/70 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between text-primary">
                       <span>{tag}</span>
-                      <Icon className="w-4 h-4 transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110" />
+                      <Icon className="w-4 h-4" />
                     </div>
                     <div className="p-5">
-                      <h3 className="text-xl font-bold text-foreground mb-2">{title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+                      <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {description}
+                      </p>
                     </div>
                   </div>
                   <div className="px-5 pb-5 flex flex-wrap gap-1.5">
                     {stack.map((item) => (
                       <span
                         key={item}
-                        className="px-2 py-0.5 font-mono text-[11px] font-bold uppercase bg-muted text-foreground border border-foreground"
+                        className="px-2 py-0.5 font-mono text-[10px] font-bold uppercase bg-muted text-foreground border border-border"
                       >
-                        {item}
+                        [{item}]
                       </span>
                     ))}
                   </div>
@@ -353,13 +421,13 @@ const Index = () => {
         </section>
 
         {/* Featured Work Section */}
-        <section className="py-12 border-t-[3px] border-foreground animate-fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="py-10 border-t border-border animate-fade-in">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <span className="inline-block px-2.5 py-0.5 mb-2 font-mono text-xs font-bold uppercase bg-nb-lime text-black border-2 border-foreground shadow-brutal-sm">
-                Selected Work
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-foreground">
+              <p className="font-mono text-xs text-primary font-bold mb-1">
+                $ ls -la ./projects --featured
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
                 Featured Projects
               </h2>
             </div>
@@ -371,7 +439,7 @@ const Index = () => {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {featuredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
@@ -384,22 +452,22 @@ const Index = () => {
 
         {/* Contact CTA */}
         <section className="pt-8 animate-fade-in">
-          <div className="border-[3px] border-foreground bg-primary text-primary-foreground shadow-brutal-lg p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="border border-primary/50 bg-card shadow-brutal p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <span className="inline-block px-2.5 py-0.5 mb-3 bg-nb-yellow text-black border-2 border-black font-mono text-xs font-bold uppercase">
-                Open to Opportunities
+              <span className="inline-block px-2 py-0.5 mb-2 border border-primary/50 bg-primary/15 text-primary font-mono text-[11px] font-bold uppercase">
+                STATUS: AVAILABLE
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight mb-2">
                 {profile.ctaHeadline}
               </h2>
-              <p className="text-sm sm:text-base font-semibold max-w-lg">
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-lg">
                 {profile.ctaDescription}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <Button type="button" variant="secondary" size="lg" onClick={handleCopyEmail}>
+              <Button type="button" size="lg" onClick={handleCopyEmail}>
                 {copiedEmail ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                {copiedEmail ? "Email Copied!" : "Copy Email"}
+                {copiedEmail ? "Copied!" : "Copy Email"}
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a href={`mailto:${profile.email}`}>

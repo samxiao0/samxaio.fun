@@ -21,7 +21,7 @@ const ScrollProgress = () => {
 
   return (
     <div
-      className="fixed top-16 inset-x-0 z-40 h-1.5 bg-muted border-b-2 border-foreground pointer-events-none no-print"
+      className="fixed top-16 inset-x-0 z-40 h-1 bg-muted border-b border-border pointer-events-none no-print"
       aria-hidden="true"
     >
       <div

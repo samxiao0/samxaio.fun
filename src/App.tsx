@@ -26,8 +26,8 @@ const queryClient = new QueryClient();
 
 const RouteFallback = () => (
   <div className="min-h-[60vh] flex items-center justify-center px-6 pt-28">
-    <div className="px-4 py-2 border-2 border-foreground bg-nb-yellow text-black shadow-brutal-sm font-mono text-xs font-bold uppercase">
-      Loading...
+    <div className="px-4 py-2 border border-primary bg-card text-primary shadow-brutal-sm font-mono text-xs font-bold uppercase">
+      $ loading module...
     </div>
   </div>
 );
@@ -42,7 +42,8 @@ const App = () => (
             <ScrollToTop />
             <ScrollProgress />
             <CommandPalette />
-            <div className="min-h-screen flex flex-col portfolio-backdrop">
+            <div className="min-h-screen flex flex-col portfolio-backdrop relative">
+              <div className="fixed inset-0 pointer-events-none z-30 crt-scanlines opacity-25" aria-hidden="true" />
               <Toaster />
               <Sonner />
               <BackgroundMusic

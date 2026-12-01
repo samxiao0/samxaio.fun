@@ -13,21 +13,21 @@ const OwnerEditBar = () => {
 
   return (
     <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-50 no-print animate-pop-in max-w-[calc(100vw-8rem)]">
-      <div className="flex items-center gap-1.5 sm:gap-2 border-2 border-foreground bg-nb-lime text-black px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-brutal-pop">
-        <span className="font-mono text-[11px] font-bold uppercase hidden sm:inline">
-          OWNER: {user?.email}
+      <div className="flex items-center gap-1.5 sm:gap-2 border border-primary bg-card text-foreground px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-brutal-pop">
+        <span className="font-mono text-[11px] font-bold uppercase text-primary hidden sm:inline">
+          ROOT: {user?.email}
         </span>
         <Link
           to={SECRET_VAULT_ROUTE}
-          className="inline-flex items-center gap-1 px-2.5 py-1 bg-black text-white font-mono text-[11px] font-bold uppercase border border-black hover:bg-primary hover:text-black transition-colors"
+          className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase hover:opacity-90 transition-opacity"
         >
           <Edit3 className="w-3 h-3" />
-          Edit Site
+          Edit CMS
         </Link>
         <button
           type="button"
           onClick={() => logout()}
-          className="p-1 bg-white text-black border border-black hover:bg-destructive hover:text-white transition-colors"
+          className="p-1 bg-background text-foreground border border-border hover:border-destructive hover:text-destructive transition-colors"
           title="Sign out"
           aria-label="Sign out"
         >

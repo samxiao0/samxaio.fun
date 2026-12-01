@@ -5,26 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border-2 border-foreground font-mono text-xs sm:text-sm font-bold uppercase tracking-wide ring-offset-background transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border font-mono text-xs sm:text-sm font-bold uppercase tracking-wide ring-offset-background transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "border-primary/75 bg-primary/15 text-primary hover:bg-primary hover:text-primary-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "border-destructive/75 bg-destructive/15 text-destructive hover:bg-destructive hover:text-destructive-foreground",
         outline:
-          "bg-card text-foreground shadow-brutal-sm hover:bg-nb-yellow hover:text-black hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "border-border bg-card text-foreground hover:border-primary/70 hover:text-primary hover:bg-muted/40",
         secondary:
-          "bg-nb-yellow text-black shadow-brutal-pop-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-pop active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
+          "border-border bg-muted/60 text-foreground hover:border-term-cyan/70 hover:text-term-cyan",
         ghost:
-          "border-transparent shadow-none hover:border-foreground hover:bg-muted",
-        link: "border-transparent shadow-none text-primary underline underline-offset-4 hover:opacity-80",
+          "border-transparent text-foreground hover:border-border hover:bg-muted/60",
+        link: "border-transparent text-primary underline underline-offset-4 hover:opacity-80",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 px-3 text-xs",
-        lg: "h-12 px-7 text-sm",
+        lg: "h-11 px-6 text-xs sm:text-sm",
         icon: "h-10 w-10",
       },
     },
@@ -37,7 +37,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

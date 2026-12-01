@@ -34,38 +34,26 @@ export const ProjectCard = ({
   return (
     <article
       onClick={() => onSelect?.(projectData)}
-      className={`group flex flex-col h-full nb-card-hover overflow-hidden animate-pop-in ${
+      className={`group flex flex-col h-full term-window-hover overflow-hidden animate-pop-in ${
         onSelect ? "cursor-pointer" : ""
       }`}
     >
-      {/* Project Preview */}
-      <div className="relative h-48 overflow-hidden bg-muted border-b-2 border-foreground">
-        {image ? (
-          <img
-            src={image}
-            alt={title}
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-nb-cyan text-black text-center">
-            <div className="w-12 h-12 border-2 border-black bg-nb-yellow text-black shadow-[3px_3px_0px_#0d0d0d] flex items-center justify-center mb-3 transition-transform duration-200 group-hover:rotate-6 group-hover:scale-110">
-              <Terminal className="w-6 h-6" />
-            </div>
-            <span className="font-mono text-xs font-bold uppercase tracking-widest">
-              {category}
-            </span>
-          </div>
-        )}
-
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-          <span className="px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-card text-foreground border-2 border-foreground shadow-brutal-sm">
+      {/* Terminal Window Bar */}
+      <div className="px-3 py-2 border-b border-border bg-muted/70 flex items-center justify-between gap-2 font-mono text-[11px]">
+        <span className="font-bold text-muted-foreground uppercase truncate">
+          ./{id || "project"}
+        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="px-1.5 py-0.5 bg-background border border-border text-[10px] font-bold uppercase text-foreground">
             {category}
           </span>
           {status && (
             <span
-              className={`px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider border-2 border-black shadow-[3px_3px_0px_#0d0d0d] text-black transition-transform duration-200 group-hover:-rotate-2 ${status === "Live" ? "bg-nb-lime" : "bg-nb-yellow"
-                }`}
+              className={`px-1.5 py-0.5 text-[10px] font-bold uppercase border ${
+                status === "Live"
+                  ? "border-primary bg-primary/15 text-primary"
+                  : "border-term-amber bg-term-amber/15 text-term-amber"
+              }`}
             >
               {status}
             </span>
@@ -73,28 +61,52 @@ export const ProjectCard = ({
         </div>
       </div>
 
+      {/* Preview or Procedural ASCII Block */}
+      <div className="relative h-44 overflow-hidden bg-[#070a0f] border-b border-border">
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="w-full h-full object-cover opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
+          />
+        ) : (
+          <div className="w-full h-full p-4 font-mono text-[11px] leading-tight text-term-green flex flex-col justify-between bg-[#070a0f] select-none">
+            <pre className="opacity-85 overflow-hidden">{`+------------------------+
+|  proc://${(id || "app").slice(0, 14).padEnd(14, " ")} |
+|  .:;*+*#@@#*+;:..      |
+|  ..::;*+%@%+;::..      |
++------------------------+`}</pre>
+            <div className="flex items-center gap-1.5 text-term-cyan text-[10px] uppercase">
+              <Terminal className="w-3.5 h-3.5" />
+              <span>{category} module</span>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Project Content */}
       <div className="p-5 flex flex-col flex-grow">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+          <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
             {title}
           </h3>
           {onSelect && (
-            <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors" />
           )}
         </div>
-        <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-grow">
+        <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed flex-grow">
           {description}
         </p>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-1.5 mb-5">
+        <div className="flex flex-wrap gap-1.5 mb-4">
           {tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 font-mono text-[11px] font-bold uppercase bg-muted text-foreground border border-foreground transition-transform duration-150 hover:-translate-y-0.5"
+              className="px-2 py-0.5 font-mono text-[10px] font-bold uppercase bg-muted text-foreground border border-border"
             >
-              {tag}
+              [{tag}]
             </span>
           ))}
         </div>
@@ -102,7 +114,7 @@ export const ProjectCard = ({
         {/* Links */}
         {(liveUrl || githubUrl) && (
           <div
-            className="flex flex-wrap items-center gap-2.5 pt-4 border-t-2 border-foreground/25 mt-auto"
+            className="flex flex-wrap items-center gap-2 pt-3.5 border-t border-border mt-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {liveUrl && (
@@ -110,10 +122,10 @@ export const ProjectCard = ({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold uppercase bg-primary text-primary-foreground nb-interactive"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase bg-primary text-primary-foreground term-btn"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                Live Demo
+                Live
               </a>
             )}
             {githubUrl && (
@@ -121,10 +133,10 @@ export const ProjectCard = ({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold uppercase bg-card text-foreground nb-interactive hover:bg-nb-yellow hover:text-black"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase bg-background text-foreground term-btn hover:text-primary"
               >
                 <Github className="w-3.5 h-3.5" />
-                Source
+                Code
               </a>
             )}
           </div>

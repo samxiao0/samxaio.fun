@@ -66,7 +66,7 @@ export function ResumeEditor({ initialResume, onSave, onNotify }: ResumeEditorPr
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">Resume Header &amp; PDF</CardTitle>
           <Button type="submit" disabled={saving}>
             <Save className="w-4 h-4" />
@@ -170,7 +170,7 @@ export function ResumeEditor({ initialResume, onSave, onNotify }: ResumeEditorPr
 
       {/* Education */}
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">Education</CardTitle>
           <Button
             type="button"
@@ -254,7 +254,7 @@ export function ResumeEditor({ initialResume, onSave, onNotify }: ResumeEditorPr
 
       {/* Key Projects */}
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">Resume Key Projects</CardTitle>
           <Button
             type="button"
@@ -328,7 +328,7 @@ export function ResumeEditor({ initialResume, onSave, onNotify }: ResumeEditorPr
 
       {/* Certifications */}
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-pink text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">Certifications</CardTitle>
           <Button
             type="button"

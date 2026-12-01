@@ -26,7 +26,7 @@ interface CommandDialogProps extends DialogProps {}
 const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0 shadow-brutal-lg border-[3px] border-foreground">
+      <DialogContent className="overflow-hidden p-0 shadow-brutal-lg border border-primary">
         <Command className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4">
           {children}
         </Command>
@@ -39,12 +39,12 @@ const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b-2 border-foreground bg-nb-yellow text-black px-3" cmdk-input-wrapper="">
-    <Search className="mr-2 h-4 w-4 shrink-0" />
+  <div className="flex items-center border-b border-border bg-muted px-3 text-foreground" cmdk-input-wrapper="">
+    <Search className="mr-2 h-4 w-4 shrink-0 text-primary" />
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
-        "flex h-11 w-full bg-transparent py-3 font-mono text-sm font-bold placeholder:text-black/60 outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 w-full bg-transparent py-3 font-mono text-sm font-bold placeholder:text-muted-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -105,7 +105,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-none border-2 border-transparent px-2.5 py-2 text-sm font-medium outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:border-foreground data-[selected=true]:bg-nb-cyan data-[selected=true]:text-black data-[disabled=true]:opacity-50",
+      "relative flex cursor-pointer select-none items-center rounded-none border border-transparent px-2.5 py-2 text-sm font-medium outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:border-primary data-[selected=true]:bg-primary/15 data-[selected=true]:text-primary data-[disabled=true]:opacity-50",
       className,
     )}
     {...props}

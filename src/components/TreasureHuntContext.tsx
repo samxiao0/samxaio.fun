@@ -6,7 +6,7 @@ const VAULT_UNLOCK_KEY = "samxiao_vault_unlocked";
 export const SECRET_VAULT_ROUTE = "/vault-2244";
 const SECRET_DIGITS = [2, 2, 4, 4];
 
-const CONFETTI_COLORS = ["bg-nb-yellow", "bg-nb-cyan", "bg-nb-lime", "bg-nb-pink", "bg-primary"];
+const CONFETTI_COLORS = ["bg-term-green", "bg-term-amber", "bg-term-cyan", "bg-term-rose", "bg-primary"];
 
 interface ConfettiPiece {
   id: number;
@@ -217,16 +217,16 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
 
       {/* Stages 1-3: Stealth clue radar (mobile-safe positioning above bottom docks) */}
       {activeClue && (
-        <div className="fixed bottom-16 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-72 z-50 border-[3px] border-foreground bg-card shadow-brutal p-3.5 animate-pop-in no-print">
+        <div className="fixed bottom-16 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-72 z-50 border border-primary bg-card shadow-brutal p-3.5 animate-pop-in no-print">
           <div className="flex items-center justify-between mb-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-foreground">
-              <Compass className="w-3.5 h-3.5 text-primary" />
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-primary">
+              <Compass className="w-3.5 h-3.5" />
               {activeClue.title}
             </span>
             <button
               type="button"
               onClick={resetHunt}
-              className="p-0.5 border border-foreground hover:bg-muted"
+              className="p-0.5 border border-border hover:border-primary"
               aria-label="Abort hunt"
             >
               <X className="w-3 h-3" />
@@ -238,28 +238,28 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
             {[1, 2, 3, 4, 5].map((step) => (
               <div
                 key={step}
-                className={`h-2 border border-foreground ${
-                  step <= stage ? "bg-nb-lime" : "bg-muted"
+                className={`h-2 border border-border ${
+                  step <= stage ? "bg-primary" : "bg-muted"
                 }`}
               />
             ))}
           </div>
 
-          <p className="font-mono text-xs font-bold text-foreground bg-nb-yellow/90 text-black px-2.5 py-1.5 border border-black">
+          <p className="font-mono text-xs font-bold bg-muted text-foreground px-2.5 py-1.5 border border-border">
             {activeClue.hint}
           </p>
         </div>
       )}
 
-      {/* Stage 4: Interactive Neo-Brutalist 4-Dial Safe + Arm Switch */}
+      {/* Stage 4: Interactive Terminal 4-Dial Safe + Arm Switch */}
       {stage === 4 && (
-        <div className="fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4 no-print">
-          <div className="relative w-full max-w-sm border-[3px] border-foreground bg-card shadow-brutal-lg p-6 animate-pop-in">
+        <div className="fixed inset-0 z-[70] bg-black/80 flex items-center justify-center p-4 no-print">
+          <div className="relative w-full max-w-sm border border-primary bg-card shadow-brutal-lg p-6 animate-pop-in">
             {confetti.map((piece) => (
               <span
                 key={piece.id}
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-1/2 top-1/2 w-3 h-3 border border-black nb-confetti-piece ${piece.color}`}
+                className={`pointer-events-none absolute left-1/2 top-1/2 w-3 h-3 border border-border nb-confetti-piece ${piece.color}`}
                 style={
                   {
                     "--tx": piece.tx,
@@ -270,15 +270,15 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
               />
             ))}
 
-            <div className="flex items-center justify-between mb-4 pb-3 border-b-2 border-foreground">
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-nb-yellow text-black px-2.5 py-1 border border-black">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-primary text-primary-foreground px-2.5 py-1">
                 <KeyRound className="w-3.5 h-3.5" />
                 Vault Lock (4/5 → 5/5)
               </span>
               <button
                 type="button"
                 onClick={resetHunt}
-                className="p-1 border-2 border-foreground bg-background hover:bg-muted"
+                className="p-1 border border-border bg-background hover:border-primary"
                 aria-label="Close vault lock"
               >
                 <X className="w-4 h-4" />
@@ -287,7 +287,7 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
 
             <form onSubmit={handleUnlockSubmit} className="space-y-4">
               <p className="font-mono text-xs uppercase text-muted-foreground">
-                Dial the 4-digit cipher &amp; arm the latch:
+                $ dial 4-digit cipher &amp; arm latch:
               </p>
 
               {/* 4 Tumbler Dials */}
@@ -295,12 +295,12 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
                 {digits.map((digit, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center border-2 border-foreground bg-background shadow-brutal-sm"
+                    className="flex flex-col items-center border border-border bg-background"
                   >
                     <button
                       type="button"
                       onClick={() => nudgeDigit(idx, 1)}
-                      className="w-full py-1 flex justify-center border-b-2 border-foreground hover:bg-nb-cyan hover:text-black transition-colors"
+                      className="w-full py-1 flex justify-center border-b border-border hover:bg-primary hover:text-primary-foreground transition-colors"
                       aria-label={`Increase digit ${idx + 1}`}
                     >
                       <ChevronUp className="w-4 h-4" />
@@ -311,13 +311,13 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
                       maxLength={2}
                       value={digit}
                       onChange={(e) => handleDigitInput(idx, e.target.value)}
-                      className="w-full py-2 text-center font-mono text-xl font-bold bg-transparent text-foreground focus:outline-none"
+                      className="w-full py-2 text-center font-mono text-xl font-bold bg-transparent text-primary focus:outline-none"
                       aria-label={`Cipher digit ${idx + 1}`}
                     />
                     <button
                       type="button"
                       onClick={() => nudgeDigit(idx, -1)}
-                      className="w-full py-1 flex justify-center border-t-2 border-foreground hover:bg-nb-cyan hover:text-black transition-colors"
+                      className="w-full py-1 flex justify-center border-t border-border hover:bg-primary hover:text-primary-foreground transition-colors"
                       aria-label={`Decrease digit ${idx + 1}`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -333,30 +333,30 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
                   scheduleReset();
                   setArmed((v) => !v);
                 }}
-                className={`w-full py-2.5 px-3 border-2 border-foreground font-mono text-xs font-bold uppercase flex items-center justify-between transition-colors ${
+                className={`w-full py-2.5 px-3 border font-mono text-xs font-bold uppercase flex items-center justify-between transition-colors ${
                   armed
-                    ? "bg-nb-lime text-black shadow-brutal-sm"
-                    : "bg-muted text-foreground"
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-border bg-muted text-foreground"
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4" />
                   {armed ? "Latch Armed" : "Arm Security Latch"}
                 </span>
-                <span className="px-2 py-0.5 bg-black text-white text-[10px]">
+                <span className="px-2 py-0.5 bg-background border border-border text-[10px]">
                   {armed ? "ON" : "OFF"}
                 </span>
               </button>
 
               {wrongAttempt && (
                 <p className="font-mono text-xs font-bold uppercase text-destructive text-center">
-                  Invalid cipher or latch not armed!
+                  ERR: Invalid cipher or latch OFF
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full py-3 bg-primary text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 nb-interactive"
+                className="w-full py-3 bg-primary text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 term-btn"
               >
                 <LockOpen className="w-4 h-4" />
                 Open Owner Vault

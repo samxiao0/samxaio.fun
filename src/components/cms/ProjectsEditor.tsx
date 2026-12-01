@@ -137,7 +137,7 @@ export function ProjectsEditor({ initialProjects, onSave, onNotify }: ProjectsEd
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">
             {editingIndex !== null ? "Edit Project" : "Add New Project"}
           </CardTitle>
@@ -280,7 +280,7 @@ export function ProjectsEditor({ initialProjects, onSave, onNotify }: ProjectsEd
       </Card>
 
       <Card>
-        <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4 flex flex-row items-center justify-between">
+        <CardHeader className="border-b border-border bg-muted/80 text-primary py-4 flex flex-row items-center justify-between">
           <CardTitle className="uppercase text-lg">
             Current Projects ({items.length})
           </CardTitle>

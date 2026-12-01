@@ -52,11 +52,11 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
       />
 
       <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 music-controls no-print max-w-[calc(100vw-1.5rem)]">
-        <div className="bg-nb-yellow text-black border-2 border-foreground px-2 py-1.5 sm:py-2 shadow-brutal-pop flex items-center gap-1.5">
+        <div className="bg-card/95 backdrop-blur-sm text-foreground border border-border px-2 py-1.5 shadow-brutal flex items-center gap-1.5">
           <button
             type="button"
             onClick={togglePlay}
-            className="p-1.5 bg-white text-black border-2 border-black hover:bg-primary transition-colors"
+            className="p-1.5 bg-primary/15 text-primary border border-primary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
             aria-label={isPlaying ? "Pause music" : "Play music"}
             title={isPlaying ? "Pause music" : "Play music"}
           >
@@ -68,7 +68,7 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
               <button
                 type="button"
                 onClick={toggleMute}
-                className="p-1.5 bg-white text-black border-2 border-black hover:bg-nb-cyan transition-colors"
+                className="p-1.5 bg-background text-foreground border border-border hover:border-primary hover:text-primary transition-colors"
                 aria-label={isMuted ? "Unmute" : "Mute"}
                 title={isMuted ? "Unmute" : "Mute"}
               >
@@ -77,24 +77,24 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
 
               <div className="flex items-end gap-0.5 h-4 px-1" aria-hidden="true">
                 <span
-                  className={`w-1 bg-black origin-bottom ${
+                  className={`w-1 bg-primary origin-bottom ${
                     isPlaying && !isMuted ? "h-4 animate-eq" : "h-1.5"
                   }`}
                 />
                 <span
-                  className={`w-1 bg-black origin-bottom ${
+                  className={`w-1 bg-primary origin-bottom ${
                     isPlaying && !isMuted ? "h-4 animate-eq [animation-delay:0.2s]" : "h-2.5"
                   }`}
                 />
                 <span
-                  className={`w-1 bg-black origin-bottom ${
+                  className={`w-1 bg-primary origin-bottom ${
                     isPlaying && !isMuted ? "h-4 animate-eq [animation-delay:0.4s]" : "h-1.5"
                   }`}
                 />
               </div>
 
-              <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider pr-1">
-                {isPlaying ? "Playing" : title}
+              <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider pr-1 text-primary">
+                {isPlaying ? "AUDIO:ON" : title}
               </span>
             </>
           )}
@@ -103,9 +103,9 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
             <button
               type="button"
               onClick={registerMusicTap}
-              className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase px-1 cursor-default"
+              className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase px-1 cursor-default text-muted-foreground hover:text-primary"
             >
-              <Music className="w-3.5 h-3.5" />
+              <Music className="w-3.5 h-3.5 text-primary" />
               {isPlaying ? "ON" : "BGM"}
             </button>
           )}
@@ -116,7 +116,7 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
               registerMusicTap();
               setExpanded((v) => !v);
             }}
-            className="p-1 bg-white text-black border-2 border-black hover:bg-nb-lime transition-colors"
+            className="p-1 bg-background text-foreground border border-border hover:border-primary hover:text-primary transition-colors"
             aria-label={expanded ? "Collapse music player" : "Expand music player"}
             title={expanded ? "Collapse" : "Expand"}
           >

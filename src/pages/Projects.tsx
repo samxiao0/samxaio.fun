@@ -62,21 +62,21 @@ const Projects = () => {
 
       <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24">
         <section className="animate-fade-in">
-          <div className="mb-6 sm:mb-8 border-[3px] border-foreground bg-card shadow-brutal p-5 sm:p-8">
-            <span className="inline-block px-3 py-1 mb-3 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-xs font-bold uppercase tracking-wider">
-              Project Archive
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight mb-3 text-foreground">
+          <div className="mb-6 sm:mb-8 term-window p-5 sm:p-8">
+            <p className="font-mono text-xs text-primary font-bold mb-2">
+              $ ls -la ~/projects
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-3 text-foreground">
               Projects
             </h1>
-            <p className="text-muted-foreground text-sm sm:text-lg max-w-2xl">
+            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl">
               Applications and experiments built across AI &amp; computer vision, full-stack
               web apps, and student tools. Click any card for full details.
             </p>
           </div>
 
           {/* Search + Category Filters */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div className="flex flex-wrap items-center gap-2">
               {FILTERS.map((filter) => {
                 const count =
@@ -90,24 +90,24 @@ const Projects = () => {
                     key={filter}
                     type="button"
                     onClick={() => setActiveFilter(filter)}
-                    className={`px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground transition-all ${
+                    className={`px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all ${
                       isActive
-                        ? "bg-primary text-primary-foreground shadow-brutal-sm -translate-x-0.5 -translate-y-0.5"
-                        : "bg-card text-foreground shadow-brutal-sm hover:bg-nb-yellow hover:text-black"
+                        ? "border-primary bg-primary text-primary-foreground shadow-brutal-sm"
+                        : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
                     }`}
                   >
-                    {filter} [{count}]
+                    [{filter}] ({count})
                   </button>
                 );
               })}
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-primary pointer-events-none" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title or tech..."
+                placeholder="grep -i title or tech..."
                 aria-label="Search projects"
                 className="pl-9 pr-9 font-mono text-xs"
               />
@@ -116,7 +116,7 @@ const Projects = () => {
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:bg-muted border border-transparent hover:border-foreground"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:text-primary"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -126,13 +126,13 @@ const Projects = () => {
 
           {/* Projects Grid or Empty State */}
           {filteredProjects.length === 0 ? (
-            <div className="border-[3px] border-foreground bg-card shadow-brutal p-10 text-center">
+            <div className="term-window p-10 text-center">
               <p className="font-mono text-sm font-bold uppercase mb-3">
-                No projects match “{searchQuery}”
+                0 matches for “{searchQuery}”
               </p>
               <Button
                 type="button"
-                variant="secondary"
+                variant="outline"
                 onClick={() => {
                   setActiveFilter("All");
                   setSearchQuery("");

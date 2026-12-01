@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 
 const RESUME_SECTIONS = [
-  { id: "summary", label: "Summary" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "highlights", label: "Highlights" },
-  { id: "projects", label: "Projects" },
-  { id: "certs", label: "Certs" },
+  { id: "summary", label: "summary" },
+  { id: "skills", label: "skills" },
+  { id: "education", label: "education" },
+  { id: "highlights", label: "highlights" },
+  { id: "projects", label: "projects" },
+  { id: "certs", label: "certs" },
 ];
 
 export default function Resume() {
@@ -22,18 +22,21 @@ export default function Resume() {
   return (
     <div className="min-h-screen">
       <Nav />
-      <main id="main-content" className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24 animate-fade-in">
+      <main
+        id="main-content"
+        className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24 animate-fade-in"
+      >
         {/* Header */}
-        <div className="mb-6 border-[3px] border-foreground bg-card shadow-brutal-lg p-5 sm:p-8">
+        <div className="mb-6 term-window p-5 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="min-w-0">
-              <span className="inline-block px-2.5 py-0.5 mb-3 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-xs font-bold uppercase">
-                Curriculum Vitae
-              </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight mb-2 break-words">
+              <p className="font-mono text-xs text-primary font-bold mb-2">
+                $ cat ~/resume.txt
+              </p>
+              <h1 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight mb-2 break-words">
                 {resume.fullName}
               </h1>
-              <p className="text-sm font-medium text-muted-foreground flex items-center gap-1.5 mb-4">
+              <p className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1.5 mb-4">
                 <MapPin className="w-4 h-4 shrink-0 text-primary" />
                 <span>{resume.location}</span>
               </p>
@@ -105,7 +108,7 @@ export default function Resume() {
             <a
               key={sec.id}
               href={`#${sec.id}`}
-              className="px-3 py-1.5 bg-card text-foreground font-mono text-[11px] font-bold uppercase tracking-wider nb-interactive hover:bg-nb-yellow hover:text-black"
+              className="px-3 py-1.5 bg-card text-foreground font-mono text-[11px] font-bold uppercase tracking-wider term-btn hover:text-primary"
             >
               #{sec.label}
             </a>
@@ -115,31 +118,37 @@ export default function Resume() {
         <div className="grid gap-6">
           {/* Professional Summary */}
           <Card id="summary" className="scroll-mt-24">
-            <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4">
-              <CardTitle className="uppercase text-lg sm:text-xl">Professional Summary</CardTitle>
+            <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+              <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                [01] Professional Summary
+              </CardTitle>
             </CardHeader>
-            <CardContent className="pt-6">
-              <p className="text-muted-foreground leading-relaxed">{resume.summary}</p>
+            <CardContent className="pt-5">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {resume.summary}
+              </p>
             </CardContent>
           </Card>
 
           {/* Skills */}
           <Card id="skills" className="scroll-mt-24">
-            <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4 flex flex-row items-center justify-between gap-2">
-              <CardTitle className="uppercase text-lg sm:text-xl">Core Technologies</CardTitle>
-              <span className="font-mono text-[10px] font-bold uppercase hidden sm:inline">
-                Click any skill to view projects
+            <CardHeader className="border-b border-border bg-muted/70 py-3.5 flex flex-row items-center justify-between gap-2">
+              <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                [02] Core Technologies
+              </CardTitle>
+              <span className="font-mono text-[10px] text-muted-foreground uppercase hidden sm:inline">
+                click skill → filter projects
               </span>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="pt-5">
               <div className="flex flex-wrap gap-2">
                 {resume.coreSkills.map((skill) => (
                   <Link key={skill} to={`/projects?q=${encodeURIComponent(skill)}`}>
                     <Badge
                       variant="outline"
-                      className="px-3 py-1 cursor-pointer hover:bg-nb-cyan hover:text-black transition-colors"
+                      className="px-3 py-1 cursor-pointer hover:border-primary hover:text-primary transition-colors"
                     >
-                      {skill}
+                      [{skill}]
                     </Badge>
                   </Link>
                 ))}
@@ -149,25 +158,27 @@ export default function Resume() {
 
           {/* Education */}
           <Card id="education" className="scroll-mt-24">
-            <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4">
-              <CardTitle className="uppercase text-lg sm:text-xl">Education</CardTitle>
+            <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+              <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                [03] Education
+              </CardTitle>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="pt-5">
               <div className="space-y-6">
                 {resume.education.map((edu, idx) => (
                   <div
                     key={`${edu.degree}-${idx}`}
-                    className={`border-l-4 pl-4 ${
-                      idx === 0 ? "border-primary" : "border-foreground"
+                    className={`border-l-2 pl-4 ${
+                      idx === 0 ? "border-primary" : "border-border"
                     }`}
                   >
-                    <h3 className="font-bold text-lg">{edu.degree}</h3>
-                    <p className="font-semibold text-primary">{edu.institution}</p>
+                    <h3 className="font-bold text-base sm:text-lg">{edu.degree}</h3>
+                    <p className="font-semibold text-sm text-primary">{edu.institution}</p>
                     <p className="font-mono text-xs uppercase text-muted-foreground mt-1">
                       {edu.period}
                     </p>
                     {edu.highlights && (
-                      <p className="text-sm text-muted-foreground mt-2">
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-2">
                         <strong className="text-foreground">Highlights:</strong> {edu.highlights}
                       </p>
                     )}
@@ -179,11 +190,13 @@ export default function Resume() {
 
           {/* Technical Highlights */}
           <Card id="highlights" className="scroll-mt-24">
-            <CardHeader className="border-b-2 border-foreground bg-nb-pink text-black py-4">
-              <CardTitle className="uppercase text-lg sm:text-xl">Technical Highlights</CardTitle>
+            <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+              <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                [04] Technical Highlights
+              </CardTitle>
             </CardHeader>
-            <CardContent className="pt-6">
-              <ul className="list-disc list-inside text-sm text-muted-foreground space-y-2">
+            <CardContent className="pt-5">
+              <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2">
                 {resume.technicalHighlights.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -193,18 +206,20 @@ export default function Resume() {
 
           {/* Key Projects */}
           <Card id="projects" className="scroll-mt-24">
-            <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4">
-              <CardTitle className="uppercase text-lg sm:text-xl">Key Projects</CardTitle>
+            <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+              <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                [05] Key Projects
+              </CardTitle>
             </CardHeader>
-            <CardContent className="pt-6">
-              <div className="space-y-5 text-sm text-muted-foreground">
+            <CardContent className="pt-5">
+              <div className="space-y-4 text-xs sm:text-sm text-muted-foreground">
                 {resume.keyProjects.map((proj, idx) => (
                   <div
                     key={`${proj.title}-${idx}`}
-                    className="p-4 border-2 border-foreground bg-background shadow-brutal-sm"
+                    className="p-4 border border-border bg-background"
                   >
-                    <h4 className="font-bold text-base text-foreground">{proj.title}</h4>
-                    <p className="mt-1 font-mono text-xs text-primary font-bold">{proj.stack}</p>
+                    <h4 className="font-bold text-sm sm:text-base text-foreground">{proj.title}</h4>
+                    <p className="mt-1 font-mono text-[11px] text-primary font-bold">{proj.stack}</p>
                     <ul className="list-disc list-inside mt-2 space-y-1">
                       {proj.bullets.filter(Boolean).map((bullet, bIdx) => (
                         <li key={bIdx}>{bullet}</li>
@@ -219,11 +234,13 @@ export default function Resume() {
           {/* Certifications & Languages */}
           <div id="certs" className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-24">
             <Card>
-              <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4">
-                <CardTitle className="uppercase text-lg sm:text-xl">Certifications</CardTitle>
+              <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+                <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                  [06] Certifications
+                </CardTitle>
               </CardHeader>
-              <CardContent className="pt-6">
-                <div className="space-y-3 text-sm text-muted-foreground">
+              <CardContent className="pt-5">
+                <div className="space-y-3 text-xs sm:text-sm text-muted-foreground">
                   {resume.certifications.map((cert, idx) => (
                     <div key={`${cert.title}-${idx}`}>
                       <h4 className="font-bold text-foreground">{cert.title}</h4>
@@ -235,11 +252,13 @@ export default function Resume() {
             </Card>
 
             <Card>
-              <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4">
-                <CardTitle className="uppercase text-lg sm:text-xl">Languages</CardTitle>
+              <CardHeader className="border-b border-border bg-muted/70 py-3.5">
+                <CardTitle className="uppercase text-base sm:text-lg text-primary">
+                  [07] Languages
+                </CardTitle>
               </CardHeader>
-              <CardContent className="pt-6">
-                <div className="grid grid-cols-2 gap-4 text-sm">
+              <CardContent className="pt-5">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                   {resume.languages.map((lang) => (
                     <div key={lang.name}>
                       <span className="font-bold text-foreground">{lang.name}</span>

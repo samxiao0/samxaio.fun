@@ -56,12 +56,12 @@ const Admin = () => {
         <Nav />
         <main className="max-w-lg mx-auto px-6 pt-32 pb-24">
           <Card className="animate-pop-in">
-            <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black text-center">
-              <div className="mx-auto mb-3 w-12 h-12 bg-white text-black border-2 border-black shadow-[3px_3px_0px_#0d0d0d] flex items-center justify-center">
+            <CardHeader className="border-b border-border bg-muted/70 text-center">
+              <div className="mx-auto mb-3 w-12 h-12 bg-primary/15 text-primary border border-primary flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <CardTitle className="uppercase">Owner Vault</CardTitle>
-              <CardDescription className="text-black/80 font-mono text-xs font-bold uppercase">
+              <CardDescription className="text-muted-foreground font-mono text-xs font-bold uppercase">
                 Restricted strictly to {ALLOWED_ADMIN_EMAIL}
               </CardDescription>
             </CardHeader>
@@ -118,10 +118,10 @@ const Admin = () => {
       <Nav />
       <main id="main-content" className="max-w-5xl mx-auto px-6 pt-28 pb-24">
         {/* Top Owner Header */}
-        <div className="mb-8 border-[3px] border-foreground bg-card shadow-brutal p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mb-8 term-window p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="inline-block px-2.5 py-0.5 mb-2 bg-nb-lime text-black border-2 border-foreground font-mono text-xs font-bold uppercase">
-              Verified Owner: {user?.email}
+            <span className="inline-block px-2.5 py-0.5 mb-2 bg-primary/15 text-primary border border-primary font-mono text-xs font-bold uppercase">
+              ROOT: {user?.email}
             </span>
             <h1 className="text-3xl font-extrabold uppercase tracking-tight">
               Portfolio Live CMS
@@ -155,8 +155,10 @@ const Admin = () => {
 
         {notice && (
           <Alert
-            className={`mb-6 border-2 border-foreground shadow-brutal-sm ${
-              notice.isError ? "bg-destructive text-destructive-foreground" : "bg-nb-lime text-black"
+            className={`mb-6 border shadow-brutal-sm ${
+              notice.isError
+                ? "border-destructive bg-destructive text-destructive-foreground"
+                : "border-primary bg-primary/15 text-primary"
             }`}
           >
             <AlertDescription className="font-mono text-xs font-bold uppercase">

@@ -13,17 +13,21 @@ const NotFound = () => {
   return (
     <div className="min-h-screen">
       <Nav />
-      <main id="main-content" className="max-w-3xl mx-auto px-6 pt-36 pb-20">
-        <div className="border-[3px] border-foreground bg-card shadow-brutal-lg p-10 text-center animate-pop-in">
-          <span className="inline-block px-3 py-1 mb-4 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-xs font-bold uppercase">
-            Error // Route Missing
+      <main id="main-content" className="max-w-3xl mx-auto px-4 sm:px-6 pt-32 pb-20">
+        <div className="term-window p-8 sm:p-10 text-center animate-pop-in">
+          <span className="inline-block px-3 py-1 mb-4 bg-muted text-destructive border border-border font-mono text-xs font-bold uppercase">
+            ERR 404 // ROUTE NOT FOUND
           </span>
-          <h1 className="mb-3 text-6xl sm:text-7xl font-extrabold tracking-tight">404</h1>
-          <p className="mb-8 text-lg text-muted-foreground">
-            Oops! This page doesn’t exist.
+          <pre className="font-mono text-xs sm:text-sm text-primary mb-4 select-none overflow-x-auto">{` _  _    ___  _  _   
+| || |  / _ \\| || |  
+| || |_| | | | || |_ 
+|__   _| | | |__   _|
+   |_|  \\___/   |_|  `}</pre>
+          <p className="mb-8 text-sm text-muted-foreground">
+            bash: {location.pathname}: No such route or directory
           </p>
           <Button asChild size="lg">
-            <Link to="/">Return to Home</Link>
+            <Link to="/">cd ~/home</Link>
           </Button>
         </div>
       </main>
