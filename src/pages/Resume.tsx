@@ -1,190 +1,255 @@
+import { Link } from "react-router-dom";
 import Nav from "@/components/Nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Download, Globe, Github, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { usePortfolioData } from "@/hooks/usePortfolioData";
+
+const RESUME_SECTIONS = [
+  { id: "summary", label: "Summary" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "highlights", label: "Highlights" },
+  { id: "projects", label: "Projects" },
+  { id: "certs", label: "Certs" },
+];
 
 export default function Resume() {
+  const { content } = usePortfolioData();
+  const { resume } = content;
+
   return (
-    <div>
+    <div className="min-h-screen">
       <Nav />
-      <main id="main-content" className="max-w-4xl mx-auto px-6 pt-32 pb-20">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">SYED MOHAMMAD SAMEER</h1>
-          <p className="text-sm text-muted-foreground mb-2">Kadapa, Andhra Pradesh, India – 516001</p>
-          <div className="flex flex-wrap gap-4 text-sm text-muted-foreground items-center mb-3">
-            <span>📧 <a className="text-primary hover:underline" href="mailto:syedsame2244@gmail.com">syedsame2244@gmail.com</a></span>
-            <span>📞 +91 9951970441</span>
-            <span>🔗 <a className="text-primary hover:underline" href="https://github.com/samxiao0">github.com/samxiao0</a></span>
-            <span>🔗 <a className="text-primary hover:underline" href="https://www.linkedin.com/in/samxiao0">linkedin.com/in/samxiao0</a></span>
-            <span>🌐 <a className="text-primary hover:underline" href="https://samxiao.me">samxiao.me</a></span>
+      <main id="main-content" className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24 animate-fade-in">
+        {/* Header */}
+        <div className="mb-6 border-[3px] border-foreground bg-card shadow-brutal-lg p-5 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+            <div className="min-w-0">
+              <span className="inline-block px-2.5 py-0.5 mb-3 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-xs font-bold uppercase">
+                Curriculum Vitae
+              </span>
+              <h1 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight mb-2 break-words">
+                {resume.fullName}
+              </h1>
+              <p className="text-sm font-medium text-muted-foreground flex items-center gap-1.5 mb-4">
+                <MapPin className="w-4 h-4 shrink-0 text-primary" />
+                <span>{resume.location}</span>
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
+                <a
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all"
+                  href={`mailto:${resume.email}`}
+                >
+                  <Mail className="w-3.5 h-3.5 text-primary" />
+                  {resume.email}
+                </a>
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-primary" />
+                  {resume.phone}
+                </span>
+                <a
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                  href={resume.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github className="w-3.5 h-3.5 text-primary" />
+                  {resume.githubDisplay}
+                </a>
+                <a
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                  href={resume.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-primary" />
+                  {resume.linkedinDisplay}
+                </a>
+                <a
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                  href={resume.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Globe className="w-3.5 h-3.5 text-primary" />
+                  {resume.websiteDisplay}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 no-print shrink-0">
+              <Button asChild>
+                <a
+                  href={resume.pdfUrl}
+                  download="SYED_MOHAMMAD_SAMEER_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Download className="w-4 h-4" />
+                  Download PDF
+                </a>
+              </Button>
+              <Button variant="outline" onClick={() => window.print()}>
+                <Printer className="w-4 h-4" />
+                Print
+              </Button>
+            </div>
           </div>
-          <a
-            href="/resume.pdf"
-            download="SYED_MOHAMMAD_SAMEER_Resume.pdf"
-            className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors font-medium"
-          >
-            📄 Download Resume
-          </a>
+        </div>
+
+        {/* Quick-Jump Section Bar */}
+        <div className="mb-8 flex flex-wrap gap-2 no-print">
+          {RESUME_SECTIONS.map((sec) => (
+            <a
+              key={sec.id}
+              href={`#${sec.id}`}
+              className="px-3 py-1.5 bg-card text-foreground font-mono text-[11px] font-bold uppercase tracking-wider nb-interactive hover:bg-nb-yellow hover:text-black"
+            >
+              #{sec.label}
+            </a>
+          ))}
         </div>
 
         <div className="grid gap-6">
           {/* Professional Summary */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Professional Summary</CardTitle>
+          <Card id="summary" className="scroll-mt-24">
+            <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4">
+              <CardTitle className="uppercase text-lg sm:text-xl">Professional Summary</CardTitle>
             </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                AI & ML undergraduate with hands-on experience in developing full-stack web applications and AI-powered systems using Python, React, Firebase, and Computer Vision technologies. Built and deployed practical solutions including attendance automation systems, civic issue reporting platforms, and AI-powered detection applications. Strong interest in software engineering, real-time systems, and scalable application development.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Education */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Education</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-semibold text-lg">Bachelor of Technology (B.Tech) — Computer Science & Engineering (AI & ML)</h3>
-                  <p className="text-primary font-medium">Annamacharya Institute of Technology & Sciences (AITS), Kadapa</p>
-                  
-                  <p className="text-muted-foreground">2023 – 2027 (Present)</p>
-                  <p className="text-sm text-muted-foreground mt-2 font-medium">Current CGPA: 8.34</p>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    <strong>Highlights:</strong> Coursework in Artificial Intelligence, Machine Learning, Data Structures, and Web Development.
-                    Built real-world projects including an Attendance Management System, Student Association Website, and Object Detection Software.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg">Senior Secondary (Class XII) — PCMB</h3>
-                  <p className="text-primary font-medium">Kendriya Vidyalaya, Kadapa</p>
-                  <p className="text-muted-foreground">Central Board of Secondary Education (CBSE)</p>
-                  <p className="text-muted-foreground">Completed in 2022</p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg">Secondary School (Class X)</h3>
-                  <p className="text-primary font-medium">Montesorrie Indus School, Kurnool</p>
-                  <p className="text-muted-foreground">Central Board of Secondary Education (CBSE)</p>
-                  <p className="text-muted-foreground">Completed in 2020</p>
-                </div>
-              </div>
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground leading-relaxed">{resume.summary}</p>
             </CardContent>
           </Card>
 
           {/* Skills */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Technical Highlights</CardTitle>
+          <Card id="skills" className="scroll-mt-24">
+            <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4 flex flex-row items-center justify-between gap-2">
+              <CardTitle className="uppercase text-lg sm:text-xl">Core Technologies</CardTitle>
+              <span className="font-mono text-[10px] font-bold uppercase hidden sm:inline">
+                Click any skill to view projects
+              </span>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-6">
+              <div className="flex flex-wrap gap-2">
+                {resume.coreSkills.map((skill) => (
+                  <Link key={skill} to={`/projects?q=${encodeURIComponent(skill)}`}>
+                    <Badge
+                      variant="outline"
+                      className="px-3 py-1 cursor-pointer hover:bg-nb-cyan hover:text-black transition-colors"
+                    >
+                      {skill}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Education */}
+          <Card id="education" className="scroll-mt-24">
+            <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4">
+              <CardTitle className="uppercase text-lg sm:text-xl">Education</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="space-y-6">
+                {resume.education.map((edu, idx) => (
+                  <div
+                    key={`${edu.degree}-${idx}`}
+                    className={`border-l-4 pl-4 ${
+                      idx === 0 ? "border-primary" : "border-foreground"
+                    }`}
+                  >
+                    <h3 className="font-bold text-lg">{edu.degree}</h3>
+                    <p className="font-semibold text-primary">{edu.institution}</p>
+                    <p className="font-mono text-xs uppercase text-muted-foreground mt-1">
+                      {edu.period}
+                    </p>
+                    {edu.highlights && (
+                      <p className="text-sm text-muted-foreground mt-2">
+                        <strong className="text-foreground">Highlights:</strong> {edu.highlights}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Technical Highlights */}
+          <Card id="highlights" className="scroll-mt-24">
+            <CardHeader className="border-b-2 border-foreground bg-nb-pink text-black py-4">
+              <CardTitle className="uppercase text-lg sm:text-xl">Technical Highlights</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-6">
               <ul className="list-disc list-inside text-sm text-muted-foreground space-y-2">
-                <li>Developed and deployed multiple full-stack web applications using React, TypeScript, Firebase, and Supabase.</li>
-                <li>Experience building AI-powered systems using Computer Vision, YOLOv7, and real-time image analysis workflows.</li>
-                <li>Built geolocation-enabled and realtime-enabled systems with modern web technologies and cloud services.</li>
-                <li>Led technical events and student coordination activities as President of ThinkBotz.</li>
-                <li>Experimented with LLaMA-based conversational AI assistant customization and AI automation workflows.</li>
+                {resume.technicalHighlights.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
               </ul>
             </CardContent>
           </Card>
 
-         
-
-          {/* Projects */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Key Projects</CardTitle>
+          {/* Key Projects */}
+          <Card id="projects" className="scroll-mt-24">
+            <CardHeader className="border-b-2 border-foreground bg-nb-cyan text-black py-4">
+              <CardTitle className="uppercase text-lg sm:text-xl">Key Projects</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4 text-sm text-muted-foreground">
-                <div>
-                  <h4 className="font-semibold">BunkMaar – Student Attendance Management System</h4>
-                  <p className="mt-1">Tech Stack: React, TypeScript, Vite, Tailwind CSS, Zustand, Firebase, Recharts, PWA</p>
-                  <ul className="list-disc list-inside mt-2">
-                    <li>Developed a PWA-ready student attendance platform using React, TypeScript, Zustand, and Firebase for real-time attendance management.</li>
-                    <li>Implemented timetable, calendar, subject analytics, and attendance prediction features to estimate required attendance percentages.</li>
-                    <li>Designed responsive mobile-first interfaces with dark/light themes and offline-capable PWA functionality.</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold">Civic Eye – AI Civic Issue Reporting Platform (Ongoing)</h4>
-                  <p className="mt-1">Tech Stack: React, TypeScript, Supabase, Deno, Tailwind CSS, React-Leaflet, AI/ML</p>
-                  <ul className="list-disc list-inside mt-2">
-                    <li>Built a full-stack civic issue reporting platform using React, TypeScript, Supabase, and Deno serverless functions for real-time issue management.</li>
-                    <li>Implemented live camera-based location capture with EXIF GPS extraction and reverse geolocation for accurate automatic area tagging.</li>
-                    <li>Developed AI-powered image analysis workflows to classify issue type, department, and priority using structured AI responses.</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold">Group Photo Attendance System (Ongoing)</h4>
-                  <p className="mt-1">Tech Stack: Python, Computer Vision, AI/ML</p>
-                  <ul className="list-disc list-inside mt-2">
-                    <li>Building a two-stage pipeline using face detection and face recognition models for automated attendance systems.</li>
-                    <li>Researching optimization strategies for multi-face recognition and automated attendance processing.</li>
-                  </ul>
-                </div>
+            <CardContent className="pt-6">
+              <div className="space-y-5 text-sm text-muted-foreground">
+                {resume.keyProjects.map((proj, idx) => (
+                  <div
+                    key={`${proj.title}-${idx}`}
+                    className="p-4 border-2 border-foreground bg-background shadow-brutal-sm"
+                  >
+                    <h4 className="font-bold text-base text-foreground">{proj.title}</h4>
+                    <p className="mt-1 font-mono text-xs text-primary font-bold">{proj.stack}</p>
+                    <ul className="list-disc list-inside mt-2 space-y-1">
+                      {proj.bullets.filter(Boolean).map((bullet, bIdx) => (
+                        <li key={bIdx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
 
-          {/* Certifications */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Certifications</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3 text-sm text-muted-foreground">
-                <div>
-                  <h4 className="font-medium">Prompt Engineering for AI</h4>
-                  <p className="text-sm text-muted-foreground">edX • 2024</p>
+          {/* Certifications & Languages */}
+          <div id="certs" className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-24">
+            <Card>
+              <CardHeader className="border-b-2 border-foreground bg-nb-yellow text-black py-4">
+                <CardTitle className="uppercase text-lg sm:text-xl">Certifications</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="space-y-3 text-sm text-muted-foreground">
+                  {resume.certifications.map((cert, idx) => (
+                    <div key={`${cert.title}-${idx}`}>
+                      <h4 className="font-bold text-foreground">{cert.title}</h4>
+                      <p>{cert.issuer}</p>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <h4 className="font-medium">SAMSLESHANA 2024</h4>
-                  <p className="text-sm text-muted-foreground">National Level Technical Symposium Certificate</p>
-                </div>
-                <div>
-                  <h4 className="font-medium">Smart India Hackathon</h4>
-                  <p className="text-sm text-muted-foreground">Participant • 2024</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          {/* Languages */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Languages</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <span className="font-medium">English</span>
-                  <br />
-                  <span className="text-muted-foreground ml-2">• Fluent</span>
+            <Card>
+              <CardHeader className="border-b-2 border-foreground bg-nb-lime text-black py-4">
+                <CardTitle className="uppercase text-lg sm:text-xl">Languages</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  {resume.languages.map((lang) => (
+                    <div key={lang.name}>
+                      <span className="font-bold text-foreground">{lang.name}</span>
+                      <div className="text-muted-foreground">{lang.level}</div>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <span className="font-medium">Hindi</span>
-                  <br />
-                  <span className="text-muted-foreground ml-2">• Conversational</span>
-                </div>
-                <div>
-                  <span className="font-medium">Telugu</span>
-                  <br />
-                  <span className="text-muted-foreground ml-2">• Native</span>
-                </div>
-                <div>
-                  <span className="font-medium">Urdu</span>
-                  <br />
-                  <span className="text-muted-foreground ml-2">• Native</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </main>
     </div>

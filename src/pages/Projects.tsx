@@ -1,301 +1,161 @@
-import { Button } from "@/components/ui/button";
-import { Github, ArrowLeft, ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Search, X } from "lucide-react";
 import Nav from "@/components/Nav";
-import { Link } from "react-router-dom";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectDetailModal } from "@/components/ProjectDetailModal";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import type { ProjectCategory, ProjectItem } from "@/data/projects";
+import { usePortfolioData } from "@/hooks/usePortfolioData";
+
+type FilterOption = "All" | ProjectCategory;
+
+const FILTERS: FilterOption[] = ["All", "AI & ML", "Full-Stack", "Web"];
 
 const Projects = () => {
-  type RepoItem = {
-    id: number;
-    name: string;
-    html_url: string;
-    description: string | null;
-    updated_at: string;
-    language?: string | null;
-    stargazers_count?: number;
-    forks_count?: number;
-  };
+  const { content } = usePortfolioData();
+  const { projects } = content;
+  const [searchParams, setSearchParams] = useSearchParams();
 
-const GITHUB_USERNAME = "samxiao0"; // update if needed
-  const MAX_REPOS = 1000;
-  // Keep DESIRED_REPOS empty here — Projects page will use its own DESIRED_REPOS list.
-  const DESIRED_REPOS: string[] = [
+  const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+  const [searchQuery, setSearchQuery] = useState<string>(() => searchParams.get("q") || "");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  ];
-    
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
 
-  // Featured projects data
-  const projects = [
-    {
-      title: "Student Attendance Manager",
-      description: "This application lets you enter your attendance and manage your stats",
-      image: "/Screenshot 2026-05-24 141528.png",
-      tags: ["TypeScript", "React", "local_storage", "ofline"],
-      liveUrl: "https://bunkmaar.tech",
-      githubUrl: "https://github.com/samxiao0/bunkmaar",
-    },
-    {
-      title: "Portfolio Website",
-      description: "Modern portfolio website with dark mode, animations, and responsive design.",
-      image: "/Screenshot 2026-05-24 141240.png",
-      tags: ["React", "Vite", "Tailwind", "TypeScript"],
-      liveUrl: "https://samxiao.fun",
-      githubUrl: "https://github.com/samxiao0/samxaio.fun",
-    },
-    {
-      title: "ResumeRip",
-      description: "Upload your resume and receive AI 'roasts' from multiple perspectives tailored for Indian job markets.",
-      image: "/resumerip.png",
-      tags: ["AI", "Resume", "React", "Vercel"],
-      liveUrl: "https://resumereip.vercel.app",
-      githubUrl: "https://github.com/ThinkBotz/resumerip",
-    },
-  ];
+    const projectId = searchParams.get("project");
+    if (projectId) {
+      const match = projects.find((p) => p.id === projectId);
+      if (match) setSelectedProject(match);
+    }
+  }, [searchParams, projects]);
 
-  const [repos, setRepos] = useState<RepoItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [failedNames, setFailedNames] = useState<string[]>([]);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredProjects = projects.filter((project) => {
+    const matchesCategory = activeFilter === "All" || project.category === activeFilter;
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    return (
+      project.title.toLowerCase().includes(normalizedQuery) ||
+      project.description.toLowerCase().includes(normalizedQuery) ||
+      project.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
+    );
+  });
 
-  // Refactor fetch logic into a callable function so Refresh can re-run without page reload
-  const fetchAll = async () => {
-    setLoading(true);
-    setErrorMessage(null);
-    setFailedNames([]);
-
-    try {
-      // Try proxy first (if configured/running); if that fails, fall back to calling GitHub directly.
-      const proxyBase = (import.meta.env.VITE_API_PROXY as string | undefined) || "http://localhost:5000";
-      const proxyUrl = `${proxyBase}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&direction=desc`;
-
-      let listRes: Response | null = null;
-      let usedProxy = false;
-      let lastErrorMessage: string | null = null;
-
-      // Attempt proxy fetch
-      try {
-        listRes = await fetch(proxyUrl);
-        if (listRes && listRes.ok) {
-          usedProxy = true;
-        } else if (listRes) {
-          // parse proxy error message if present and fall through to direct fetch
-          try {
-            const body = await listRes.json();
-            if (body && body.message) lastErrorMessage = `proxy: ${body.message}`;
-          } catch {}
-        }
-      } catch (err: any) {
-        // network error to proxy, we'll try direct
-        lastErrorMessage = `proxy network error: ${err?.message ?? String(err)}`;
-      }
-
-      // If proxy wasn't usable, try GitHub API directly (may use client token if set)
-      if (!usedProxy) {
-        const githubUrl = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&direction=desc`;
-        const clientToken = (import.meta.env.VITE_GITHUB_TOKEN as string | undefined) || undefined;
-        try {
-          const opts = clientToken ? { headers: { Authorization: `token ${clientToken}` } } : undefined;
-          listRes = await fetch(githubUrl, opts as any);
-          if (!listRes.ok) {
-            let msg = `status ${listRes.status}`;
-            try {
-              const body = await listRes.json();
-              if (body && body.message) msg += ` - ${body.message}`;
-            } catch {}
-            throw new Error(lastErrorMessage ? `${lastErrorMessage} ; direct: ${msg}` : msg);
-          }
-        } catch (err: any) {
-          throw err;
-        }
-      }
-
-      // At this point listRes should be a successful response
-      if (!listRes) throw new Error(lastErrorMessage ?? "No response from proxy or GitHub");
-      const allRepos = await listRes.json();
-
-      const successes: RepoItem[] = [];
-      const failed: string[] = [];
-
-      if (DESIRED_REPOS.length > 0) {
-        // Find each desired repo in the user's repo list
-        for (const name of DESIRED_REPOS) {
-          const found = allRepos.find((r: any) => String(r.name).toLowerCase() === name.toLowerCase());
-          if (found) {
-            successes.push({
-              id: found.id,
-              name: found.name,
-              html_url: found.html_url,
-              description: found.description,
-              updated_at: found.updated_at,
-              language: found.language,
-              stargazers_count: found.stargazers_count,
-              forks_count: found.forks_count,
-            } as RepoItem);
-          } else {
-            failed.push(`${name} (not found)`);
-          }
-        }
-      } else {
-        // No whitelist — show recent repos
-        const take = (allRepos as any[]).slice(0, MAX_REPOS);
-        for (const r of take) {
-          successes.push({
-            id: r.id,
-            name: r.name,
-            html_url: r.html_url,
-            description: r.description,
-            updated_at: r.updated_at,
-            language: r.language,
-            stargazers_count: r.stargazers_count,
-            forks_count: r.forks_count,
-          } as RepoItem);
-        }
-      }
-
-      setRepos(successes);
-      if (failed.length > 0) {
-        setErrorMessage(`Failed to fetch ${failed.length} repo(s)`);
-        setFailedNames(failed);
-      }
-  // Note: requests are proxied through the server to avoid exposing tokens client-side.
-    } catch (err: any) {
-      console.error(err);
-      setErrorMessage(err?.message ?? String(err));
-      setRepos([]);
-    } finally {
-      setLoading(false);
+  const handleCloseModal = () => {
+    setSelectedProject(null);
+    if (searchParams.has("project")) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("project");
+      setSearchParams(next, { replace: true });
     }
   };
 
-  useEffect(() => {
-    fetchAll();
-  }, []);
-
   return (
-    <div>
+    <div className="min-h-screen">
       <Nav />
-      {/* Back to Top */}
-      {/* <div className="fixed bottom-8 right-8">
-        <a
-          href="#"
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-secondary hover:bg-muted transition-colors"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </a>
-      </div> */}
-      <main id="main-content" className="max-w-6xl mx-auto px-6 pt-32 pb-20">
-        {/* Featured Projects Section */}
-        <section className="mb-20" data-aos="fade-up">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Here are some of my highlighted projects that showcase my skills and experience
+
+      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24">
+        <section className="animate-fade-in">
+          <div className="mb-6 sm:mb-8 border-[3px] border-foreground bg-card shadow-brutal p-5 sm:p-8">
+            <span className="inline-block px-3 py-1 mb-3 bg-nb-yellow text-black border-2 border-foreground shadow-brutal-pop-sm font-mono text-xs font-bold uppercase tracking-wider">
+              Project Archive
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight mb-3 text-foreground">
+              Projects
+            </h1>
+            <p className="text-muted-foreground text-sm sm:text-lg max-w-2xl">
+              Applications and experiments built across AI &amp; computer vision, full-stack
+              web apps, and student tools. Click any card for full details.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
-              <ProjectCard key={project.title} {...project} />
-            ))}
-          </div>
-        </section>
 
-        {/* GitHub Repositories Section */}
-        <section data-aos="fade-up">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold">All GitHub Repositories</h2>
-          <div className="flex items-center gap-3">
-            <Button size="sm" onClick={() => { fetchAll(); }}>
-              Refresh
-            </Button>
-          </div>
-        </div>
+          {/* Search + Category Filters */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div className="flex flex-wrap items-center gap-2">
+              {FILTERS.map((filter) => {
+                const count =
+                  filter === "All"
+                    ? projects.length
+                    : projects.filter((p) => p.category === filter).length;
+                const isActive = activeFilter === filter;
 
-        <div className="space-y-6">
-          {loading ? (
-            <p className="text-muted-foreground">Loading projects…</p>
-          ) : errorMessage ? (
-            <div>
-              <p className="text-destructive">{errorMessage}</p>
-              {failedNames.length > 0 && (
-                <ul className="text-sm text-muted-foreground mt-2">
-                  {failedNames.map((n, i) => (
-                    <li key={i}>{n}</li>
-                  ))}
-                </ul>
-              )}
-              <p className="text-muted-foreground mt-2">Check the repo names in <code>src/pages/Projects.tsx</code> or try Refresh.</p>
-            </div>
-          ) : repos.length === 0 ? (
-            <p className="text-muted-foreground">No projects configured. Add repo names to DESIRED_REPOS in src/pages/Projects.tsx</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {repos.map((repo) => (
-                <div 
-                  key={repo.id} 
-                  className="group relative border border-border rounded-xl p-6 hover:border-primary/50 transition-all duration-300 bg-card/50 backdrop-blur-sm"
-                >
-                  {/* Repo Name with Icon */}
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 mb-3 group/link"
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    className={`px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider border-2 border-foreground transition-all ${
+                      isActive
+                        ? "bg-primary text-primary-foreground shadow-brutal-sm -translate-x-0.5 -translate-y-0.5"
+                        : "bg-card text-foreground shadow-brutal-sm hover:bg-nb-yellow hover:text-black"
+                    }`}
                   >
-                    <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
-                    <h3 className="text-xl font-bold group-hover/link:text-primary transition-colors">
-                      {repo.name}
-                    </h3>
-                  </a>
-                  
-                  {/* Description */}
-                  {repo.description && (
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2 leading-relaxed">
-                      {repo.description}
-                    </p>
-                  )}
-                  
-                  {/* Footer - Stats & Date */}
-                  <div className="flex items-center justify-between pt-4 mt-auto border-t border-border/50">
-                    {/* Left side - Language & Stats */}
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                      {repo.language && (
-                        <span className="flex items-center gap-1.5 font-medium">
-                          <span className="w-2 h-2 rounded-full bg-primary"></span>
-                          {repo.language}
-                        </span>
-                      )}
-                      {repo.stargazers_count !== undefined && repo.stargazers_count > 0 && (
-                        <span className="flex items-center gap-1">
-                          ⭐ {repo.stargazers_count}
-                        </span>
-                      )}
-                      {repo.forks_count !== undefined && repo.forks_count > 0 && (
-                        <span className="flex items-center gap-1">
-                          🍴 {repo.forks_count}
-                        </span>
-                      )}
-                    </div>
-                    
-                    {/* Right side - Updated date */}
-                    <time className="text-xs text-muted-foreground">
-                      {new Date(repo.updated_at).toLocaleDateString('en-US', { 
-                        month: 'short', 
-                        day: 'numeric',
-                        year: 'numeric'
-                      })}
-                    </time>
-                  </div>
-                </div>
+                    {filter} [{count}]
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full md:w-72">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search title or tech..."
+                aria-label="Search projects"
+                className="pl-9 pr-9 font-mono text-xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:bg-muted border border-transparent hover:border-foreground"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Projects Grid or Empty State */}
+          {filteredProjects.length === 0 ? (
+            <div className="border-[3px] border-foreground bg-card shadow-brutal p-10 text-center">
+              <p className="font-mono text-sm font-bold uppercase mb-3">
+                No projects match “{searchQuery}”
+              </p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  setActiveFilter("All");
+                  setSearchQuery("");
+                }}
+              >
+                Reset Filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {filteredProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  {...project}
+                  onSelect={(item) => setSelectedProject(item)}
+                />
               ))}
             </div>
           )}
-        </div>
         </section>
-  </main>
-  
+      </main>
+
+      <ProjectDetailModal project={selectedProject} onClose={handleCloseModal} />
     </div>
   );
 };

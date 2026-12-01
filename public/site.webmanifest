@@ -1,0 +1,21 @@
+{
+  "name": "SAMXIAO — Syed Mohammad Sameer",
+  "short_name": "SAMXIAO",
+  "description": "Official portfolio of SAMXIAO (Syed Mohammad Sameer) — AI & Full-Stack Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#FFE600",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/channels4_profile-1024x576.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

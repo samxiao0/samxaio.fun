@@ -4,6 +4,15 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: Twitterbot
 Allow: /
 
@@ -12,3 +21,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /vault-2244
+
+Sitemap: https://samxiao.in/sitemap.xml

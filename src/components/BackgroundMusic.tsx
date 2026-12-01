@@ -1,75 +1,46 @@
 import { useState, useRef, useEffect } from "react";
-import { Volume2, VolumeX, Play, Pause } from "lucide-react";
+import { ChevronLeft, ChevronRight, Music, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useTreasureHunt } from "@/components/TreasureHuntContext";
 
 interface BackgroundMusicProps {
   src: string;
   title?: string;
 }
 
-const BackgroundMusic = ({ src, title = "Background Music" }: BackgroundMusicProps) => {
+const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [hasUserInteracted, setHasUserInteracted] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const { registerMusicTap } = useTreasureHunt();
 
-  // Auto-play music on first user interaction anywhere on the site
   useEffect(() => {
-    const handleFirstInteraction = (event: Event) => {
-      // Don't trigger if clicking on the music control buttons
-      if ((event.target as Element)?.closest('.music-controls')) {
-        return;
-      }
-
-      if (!hasUserInteracted && audioRef.current) {
-        setHasUserInteracted(true);
-        setIsPlaying(true);
-        audioRef.current.play().catch((error) => {
-          console.log('Autoplay failed:', error);
-          setIsPlaying(false);
-          // Autoplay failed, user will need to click play button
-        });
-        document.removeEventListener('click', handleFirstInteraction);
-        document.removeEventListener('touchstart', handleFirstInteraction);
-        document.removeEventListener('keydown', handleFirstInteraction);
-      }
-    };
-
-    if (!hasUserInteracted) {
-      document.addEventListener('click', handleFirstInteraction);
-      document.addEventListener('touchstart', handleFirstInteraction);
-      document.addEventListener('keydown', handleFirstInteraction);
-    }
-
-    return () => {
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
-      document.removeEventListener('keydown', handleFirstInteraction);
-    };
-  }, [hasUserInteracted]);
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.45;
+  }, []);
 
   const togglePlay = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play().catch(() => {
-          // Handle play promise rejection
-        });
-      }
-      setIsPlaying(!isPlaying);
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
   const toggleMute = () => {
-    if (audioRef.current) {
-      audioRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
+    if (!audioRef.current) return;
+    audioRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
   };
 
   return (
     <>
-      {/* Hidden audio element */}
       <audio
         ref={audioRef}
         src={src}
@@ -80,30 +51,77 @@ const BackgroundMusic = ({ src, title = "Background Music" }: BackgroundMusicPro
         onEnded={() => setIsPlaying(false)}
       />
 
-      {/* Music control button - fixed position */}
-      <div className="fixed bottom-6 right-6 z-50 music-controls">
-        <div className="bg-card/95 backdrop-blur-sm border border-border/50 rounded-full p-3 shadow-lg hover:shadow-xl transition-all duration-200">
-          <div className="flex items-center gap-2 music-controls">
-            <button
-              onClick={togglePlay}
-              className="p-2 rounded-full hover:bg-accent/80 transition-colors text-foreground"
-              title={isPlaying ? "Pause music" : "Play music"}
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            </button>
+      <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 music-controls no-print max-w-[calc(100vw-1.5rem)]">
+        <div className="bg-nb-yellow text-black border-2 border-foreground px-2 py-1.5 sm:py-2 shadow-brutal-pop flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={togglePlay}
+            className="p-1.5 bg-white text-black border-2 border-black hover:bg-primary transition-colors"
+            aria-label={isPlaying ? "Pause music" : "Play music"}
+            title={isPlaying ? "Pause music" : "Play music"}
+          >
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+          </button>
 
-            <button
-              onClick={toggleMute}
-              className="p-2 rounded-full hover:bg-accent/80 transition-colors text-foreground"
-              title={isMuted ? "Unmute" : "Mute"}
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+          {expanded && (
+            <>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="p-1.5 bg-white text-black border-2 border-black hover:bg-nb-cyan transition-colors"
+                aria-label={isMuted ? "Unmute" : "Mute"}
+                title={isMuted ? "Unmute" : "Mute"}
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
 
-            <span className="text-xs text-muted-foreground px-2 hidden sm:inline">
-              {title}
-            </span>
-          </div>
+              <div className="flex items-end gap-0.5 h-4 px-1" aria-hidden="true">
+                <span
+                  className={`w-1 bg-black origin-bottom ${
+                    isPlaying && !isMuted ? "h-4 animate-eq" : "h-1.5"
+                  }`}
+                />
+                <span
+                  className={`w-1 bg-black origin-bottom ${
+                    isPlaying && !isMuted ? "h-4 animate-eq [animation-delay:0.2s]" : "h-2.5"
+                  }`}
+                />
+                <span
+                  className={`w-1 bg-black origin-bottom ${
+                    isPlaying && !isMuted ? "h-4 animate-eq [animation-delay:0.4s]" : "h-1.5"
+                  }`}
+                />
+              </div>
+
+              <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider pr-1">
+                {isPlaying ? "Playing" : title}
+              </span>
+            </>
+          )}
+
+          {!expanded && (
+            <button
+              type="button"
+              onClick={registerMusicTap}
+              className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase px-1 cursor-default"
+            >
+              <Music className="w-3.5 h-3.5" />
+              {isPlaying ? "ON" : "BGM"}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              registerMusicTap();
+              setExpanded((v) => !v);
+            }}
+            className="p-1 bg-white text-black border-2 border-black hover:bg-nb-lime transition-colors"
+            aria-label={expanded ? "Collapse music player" : "Expand music player"}
+            title={expanded ? "Collapse" : "Expand"}
+          >
+            {expanded ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
+          </button>
         </div>
       </div>
     </>

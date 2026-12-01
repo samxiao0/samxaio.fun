@@ -13,6 +13,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        display: ["Space Grotesk", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -47,11 +52,22 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "nb-yellow": "hsl(var(--nb-yellow))",
+        "nb-lime": "hsl(var(--nb-lime))",
+        "nb-cyan": "hsl(var(--nb-cyan))",
+        "nb-pink": "hsl(var(--nb-pink))",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "0px",
+        md: "0px",
+        sm: "0px",
+      },
+      boxShadow: {
+        "brutal-sm": "3px 3px 0px 0px var(--nb-shadow)",
+        brutal: "5px 5px 0px 0px var(--nb-shadow)",
+        "brutal-lg": "8px 8px 0px 0px var(--nb-shadow)",
+        "brutal-pop": "5px 5px 0px 0px var(--nb-shadow-alt)",
+        "brutal-pop-sm": "3px 3px 0px 0px var(--nb-shadow-alt)",
       },
       keyframes: {
         "accordion-down": {
@@ -63,19 +79,44 @@ export default {
           to: { height: "0" },
         },
         "fade-in": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "slide-in": {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(0)" },
+        "pop-in": {
+          "0%": { opacity: "0", transform: "translateY(12px) scale(0.97)" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-7px) rotate(3deg)" },
+        },
+        "float-reverse": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(6px) rotate(-4deg)" },
+        },
+        wiggle: {
+          "0%, 100%": { transform: "rotate(-2deg)" },
+          "50%": { transform: "rotate(2deg)" },
+        },
+        eq: {
+          "0%, 100%": { transform: "scaleY(0.35)" },
+          "50%": { transform: "scaleY(1)" },
+        },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.6s ease-out",
-        "slide-in": "slide-in 0.5s ease-out",
+        "fade-in": "fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "pop-in": "pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
+        float: "float 4s ease-in-out infinite",
+        "float-reverse": "float-reverse 4.6s ease-in-out infinite",
+        wiggle: "wiggle 2.2s ease-in-out infinite",
+        eq: "eq 0.7s ease-in-out infinite",
+        marquee: "marquee 22s linear infinite",
       },
     },
   },
