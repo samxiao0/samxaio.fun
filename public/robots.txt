@@ -21,7 +21,6 @@ Allow: /
 
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /vault-2244
+Disallow: /gate-
 
 Sitemap: https://samxiao.in/sitemap.xml
