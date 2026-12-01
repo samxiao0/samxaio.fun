@@ -60,9 +60,11 @@ const Nav = () => {
           >
             {uiStyle === "ascii" ? (
               <>
-                <Terminal className="w-3.5 h-3.5 text-primary" />
-                <span>samxiao@root:~$</span>
-                <span className="inline-block w-2 h-3.5 bg-primary animate-blink" aria-hidden="true" />
+                <Terminal className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>
+                  samxiao<span className="hidden sm:inline">@root</span>:~$
+                </span>
+                <span className="inline-block w-1.5 sm:w-2 h-3.5 bg-primary animate-blink" aria-hidden="true" />
               </>
             ) : uiStyle === "neobrutalist" ? (
               <>

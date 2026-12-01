@@ -2171,7 +2171,7 @@ export function AsciiLakesideCanvas() {
       {/* Band 1: Unified IDE Window Bar + Quality/FPS/Code Controls (fits cleanly in 1 row) */}
       <div className="bg-[#0e121a] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold text-[#e2e8f0]">
-          <span className="flex gap-1" aria-hidden="true">
+          <span className="hidden sm:flex gap-1" aria-hidden="true">
             <span className="w-2 h-2 rounded-full bg-[#ef4444]/85" />
             <span className="w-2 h-2 rounded-full bg-[#f59e0b]/85" />
             <span className="w-2 h-2 rounded-full bg-[#10b981]/85" />
@@ -2183,7 +2183,7 @@ export function AsciiLakesideCanvas() {
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-[10px]">
+        <div className="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto font-mono text-[10px]">
           <div
             className="inline-flex items-center border border-[#252e3f] bg-[#090c11]"
             role="group"
@@ -2288,7 +2288,7 @@ export function AsciiLakesideCanvas() {
           timeStr={hud.time}
         />
 
-        <div className="bg-[#0d1118] border-t border-[#1a2130] px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-0.5 font-mono text-[10.5px]">
+        <div className="bg-[#0d1118] border-t border-[#1a2130] px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[10px] sm:text-[10.5px]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="font-semibold text-[#e2e8f0]">{cfg.file}</span>
             <span className="text-[#38bdf8] font-semibold">{hud.modeLabel}</span>

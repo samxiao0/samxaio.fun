@@ -311,8 +311,8 @@ const Index = () => {
                 {profile.heroBio}
               </p>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                <Button asChild size="lg" className="col-span-2 sm:col-span-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
+                <Button asChild size="lg">
                   <Link to="/projects">
                     View Projects
                     <ArrowRight className="w-4 h-4" />
@@ -329,11 +329,11 @@ const Index = () => {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-card text-foreground font-mono text-xs font-bold uppercase term-btn hover:bg-term-amber hover:text-black"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-card text-foreground font-mono text-[11px] sm:text-xs font-bold uppercase term-btn hover:bg-term-amber hover:text-black"
                 >
                   {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedEmail ? "Copied!" : "Copy Email"}
@@ -342,7 +342,7 @@ const Index = () => {
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 bg-card text-foreground term-btn hover:bg-term-green hover:text-black"
+                  className="p-2 sm:p-2.5 bg-card text-foreground term-btn hover:bg-term-green hover:text-black"
                   aria-label="GitHub"
                 >
                   <Github className="w-4 h-4" />
@@ -351,7 +351,7 @@ const Index = () => {
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 bg-card text-foreground term-btn hover:bg-term-cyan hover:text-black"
+                  className="p-2 sm:p-2.5 bg-card text-foreground term-btn hover:bg-term-cyan hover:text-black"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -360,7 +360,7 @@ const Index = () => {
                   <button
                     type="button"
                     onClick={triggerVibe}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-term-rose text-black font-mono text-xs font-bold uppercase tracking-wider term-btn"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-term-rose text-black font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider term-btn"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     {currentVibe}
@@ -419,8 +419,8 @@ const Index = () => {
                 {profile.heroBio}
               </p>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 pt-1">
-                <Button asChild size="lg" className="col-span-2 sm:col-span-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+                <Button asChild size="lg">
                   <Link to="/projects">
                     ./projects
                     <ArrowRight className="w-4 h-4" />
@@ -437,11 +437,11 @@ const Index = () => {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-card text-foreground font-mono text-xs font-bold uppercase term-btn hover:text-primary"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-card text-foreground font-mono text-[11px] sm:text-xs font-bold uppercase term-btn hover:text-primary"
                 >
                   {copiedEmail ? (
                     <>
@@ -478,7 +478,7 @@ const Index = () => {
                   <button
                     type="button"
                     onClick={triggerVibe}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-muted text-foreground font-mono text-xs font-bold uppercase tracking-wider term-btn hover:text-primary"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-muted text-foreground font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider term-btn hover:text-primary"
                   >
                     <Zap className="w-3.5 h-3.5 text-term-amber" />
                     {currentVibe}
@@ -530,7 +530,7 @@ const Index = () => {
                     type="text"
                     value={cmdInput}
                     onChange={(e) => setCmdInput(e.target.value)}
-                    placeholder="type command (e.g. help, ls projects, whoami)..."
+                    placeholder="type 'help' or click quick command..."
                     aria-label="Interactive terminal input"
                     className="w-full bg-transparent text-foreground placeholder:text-muted-foreground/60 focus:outline-none text-xs"
                   />
