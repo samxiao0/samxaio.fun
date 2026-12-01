@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Download, Globe, Github, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
+import { useUiStyle } from "@/components/UiStyleProvider";
 
 const RESUME_SECTIONS = [
   { id: "summary", label: "summary" },
@@ -16,6 +17,9 @@ const RESUME_SECTIONS = [
 ];
 
 export default function Resume() {
+  const { uiStyle } = useUiStyle();
+  const isAscii = uiStyle === "ascii";
+  const isBrutal = uiStyle === "neobrutalist";
   const { content } = usePortfolioData();
   const { resume } = content;
 
@@ -24,16 +28,20 @@ export default function Resume() {
       <Nav />
       <main
         id="main-content"
-        className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24 animate-fade-in"
+        className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-[72px] sm:pt-28 pb-16 sm:pb-24 animate-fade-in"
       >
         {/* Header */}
-        <div className="mb-6 term-window p-5 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div className="mb-5 sm:mb-6 term-window p-4 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 sm:gap-6">
             <div className="min-w-0">
-              <p className="font-mono text-xs text-primary font-bold mb-2">
-                $ cat ~/resume.txt
+              <p className="font-mono text-xs text-primary font-bold mb-1.5 sm:mb-2 uppercase">
+                {isAscii ? "$ cat ~/resume.txt" : "Curriculum Vitae"}
               </p>
-              <h1 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight mb-2 break-words">
+              <h1
+                className={`text-xl sm:text-4xl font-bold tracking-tight mb-2 break-words ${
+                  isBrutal || isAscii ? "uppercase" : ""
+                }`}
+              >
                 {resume.fullName}
               </h1>
               <p className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1.5 mb-4">

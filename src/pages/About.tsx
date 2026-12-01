@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Cpu, GraduationCap, Server, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
+import { useUiStyle } from "@/components/UiStyleProvider";
 
 const JOURNEY_STEPS = [
   {
@@ -34,16 +35,24 @@ const JOURNEY_STEPS = [
 ];
 
 export default function About() {
+  const { uiStyle } = useUiStyle();
+  const isAscii = uiStyle === "ascii";
+  const isBrutal = uiStyle === "neobrutalist";
   const { content } = usePortfolioData();
   const { profile } = content;
 
   return (
     <div className="min-h-screen">
       <Nav />
-      <main id="main-content" className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24">
-        <div className="mb-8 term-window p-5 sm:p-8 animate-fade-in">
-          <p className="font-mono text-xs text-primary font-bold mb-2">$ cat ~/about.md</p>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-foreground mb-4">
+      <main id="main-content" className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-[72px] sm:pt-28 pb-16 sm:pb-24">
+        <div className="mb-6 sm:mb-8 term-window p-4 sm:p-8 animate-fade-in">
+          <p className="font-mono text-xs text-primary font-bold mb-1.5 sm:mb-2 uppercase">
+            {isAscii ? "$ cat ~/about.md" : "About Me"}
+          </p>
+          <h1
+            className={`text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-3 sm:mb-4 ${isBrutal || isAscii ? "uppercase" : ""
+              }`}
+          >
             {profile.aboutHeadline}
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -54,7 +63,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8 animate-fade-in">
           <div className="group term-window-hover overflow-hidden">
             <div className="px-4 py-2 bg-muted/80 text-primary border-b border-border font-mono text-xs font-bold uppercase flex items-center justify-between">
-              <span>[01] ./craft</span>
+              <span>{isAscii ? "[01] ./craft" : "01 // Craft"}</span>
               <Cpu className="w-4 h-4" />
             </div>
             <div className="p-5 sm:p-6">
@@ -67,7 +76,7 @@ export default function About() {
 
           <div className="group term-window-hover overflow-hidden">
             <div className="px-4 py-2 bg-muted/80 text-primary border-b border-border font-mono text-xs font-bold uppercase flex items-center justify-between">
-              <span>[02] ./systems</span>
+              <span>{isAscii ? "[02] ./systems" : "02 // Systems"}</span>
               <Server className="w-4 h-4" />
             </div>
             <div className="p-5 sm:p-6">
@@ -84,7 +93,7 @@ export default function About() {
           <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-border">
             <Calendar className="w-4 h-4 text-primary" />
             <h2 className="text-xl font-bold uppercase tracking-tight">
-              git log --journey
+              {isAscii ? "git log --journey" : "Journey"}
             </h2>
           </div>
 
@@ -117,7 +126,9 @@ export default function About() {
         <div className="term-window p-5 sm:p-8 mb-8 animate-fade-in">
           <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-border">
             <GraduationCap className="w-4 h-4 text-primary" />
-            <h2 className="text-xl font-bold uppercase tracking-tight">env.facts</h2>
+            <h2 className="text-xl font-bold uppercase tracking-tight">
+              {isAscii ? "env.facts" : "Quick Facts"}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -148,12 +159,12 @@ export default function About() {
           <div className="flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/projects">
-                ./projects
+                {isAscii ? "./projects" : "View Projects"}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/resume">./resume</Link>
+              <Link to="/resume">{isAscii ? "./resume" : "View Resume"}</Link>
             </Button>
           </div>
         </div>

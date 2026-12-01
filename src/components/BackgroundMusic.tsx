@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Music, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useTreasureHunt } from "@/components/TreasureHuntContext";
+import { useUiStyle } from "@/components/UiStyleProvider";
 
 interface BackgroundMusicProps {
   src: string;
@@ -13,6 +14,9 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
   const [expanded, setExpanded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const { registerMusicTap } = useTreasureHunt();
+  const { uiStyle } = useUiStyle();
+  const isBrutal = uiStyle === "neobrutalist";
+  const isMinimal = uiStyle === "minimal";
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -51,12 +55,26 @@ const BackgroundMusic = ({ src, title = "BGM" }: BackgroundMusicProps) => {
         onEnded={() => setIsPlaying(false)}
       />
 
-      <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 music-controls no-print max-w-[calc(100vw-1.5rem)]">
-        <div className="bg-card/95 backdrop-blur-sm text-foreground border border-border px-2 py-1.5 shadow-brutal flex items-center gap-1.5">
+      <div className="fixed bottom-2.5 right-2.5 sm:bottom-5 sm:right-5 z-50 music-controls no-print max-w-[calc(100vw-1.5rem)]">
+        <div
+          className={`bg-card/95 backdrop-blur-sm text-foreground px-1.5 py-1 sm:px-2 sm:py-1.5 shadow-brutal flex items-center gap-1 sm:gap-1.5 ${
+            isBrutal
+              ? "border-2 border-border"
+              : isMinimal
+                ? "border border-border rounded-lg"
+                : "border border-border"
+          }`}
+        >
           <button
             type="button"
             onClick={togglePlay}
-            className="p-1.5 bg-primary/15 text-primary border border-primary/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+            className={`p-1.5 transition-colors ${
+              isBrutal
+                ? "bg-primary text-primary-foreground border border-border"
+                : isMinimal
+                  ? "rounded-md bg-primary text-primary-foreground hover:opacity-90"
+                  : "bg-primary/15 text-primary border border-primary/50 hover:bg-primary hover:text-primary-foreground"
+            }`}
             aria-label={isPlaying ? "Pause music" : "Play music"}
             title={isPlaying ? "Pause music" : "Play music"}
           >

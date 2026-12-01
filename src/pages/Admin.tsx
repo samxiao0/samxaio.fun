@@ -67,7 +67,7 @@ const Admin = () => {
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
               {!isConfigured && (
-                <Alert className="border-2 border-foreground bg-muted">
+                <Alert className="border-2 border-border bg-muted">
                   <ShieldAlert className="w-4 h-4" />
                   <AlertDescription className="text-xs leading-relaxed">
                     Firebase env vars are not set yet. Add{" "}
@@ -79,7 +79,7 @@ const Admin = () => {
               )}
 
               {authError && (
-                <Alert variant="destructive" className="border-2 border-foreground">
+                <Alert variant="destructive" className="border-2 border-destructive/70">
                   <AlertDescription className="text-xs font-bold">{authError}</AlertDescription>
                 </Alert>
               )}

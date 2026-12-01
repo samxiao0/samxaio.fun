@@ -7,8 +7,11 @@ import {
   FileText,
   FolderGit2,
   Home,
+  Layers,
   Moon,
+  Sparkles,
   Sun,
+  Terminal,
   User,
 } from "lucide-react";
 import {
@@ -22,6 +25,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { useTheme } from "@/components/ThemeProvider";
+import { useUiStyle } from "@/components/UiStyleProvider";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 import { useTreasureHunt } from "@/components/TreasureHuntContext";
 
@@ -36,6 +40,7 @@ const CommandPalette = () => {
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+  const { setUiStyle } = useUiStyle();
   const { content } = usePortfolioData();
   const { stage, advanceFromCommand } = useTreasureHunt();
 
@@ -151,6 +156,38 @@ const CommandPalette = () => {
           >
             {theme === "dark" ? <Sun className="mr-2" /> : <Moon className="mr-2" />}
             <span>Switch to {theme === "dark" ? "Light" : "Dark"} Mode</span>
+          </CommandItem>
+        </CommandGroup>
+
+        <CommandSeparator />
+
+        <CommandGroup heading="Interface Style">
+          <CommandItem
+            onSelect={() => {
+              setUiStyle("minimal");
+              setOpen(false);
+            }}
+          >
+            <Sparkles className="mr-2" />
+            <span>UI Style: Minimal (Default)</span>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => {
+              setUiStyle("neobrutalist");
+              setOpen(false);
+            }}
+          >
+            <Layers className="mr-2" />
+            <span>UI Style: Neo-Brutalist</span>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => {
+              setUiStyle("ascii");
+              setOpen(false);
+            }}
+          >
+            <Terminal className="mr-2" />
+            <span>UI Style: Clean Dark ASCII TUI</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>

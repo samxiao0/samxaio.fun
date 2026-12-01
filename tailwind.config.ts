@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-        display: ["JetBrains Mono", "Space Grotesk", "monospace"],
+        sans: ["var(--font-body)", "Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        display: ["var(--font-heading)", "Space Grotesk", "Inter", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
@@ -62,16 +62,16 @@ export default {
         "nb-pink": "hsl(var(--term-rose))",
       },
       borderRadius: {
-        lg: "0px",
-        md: "0px",
-        sm: "0px",
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        "brutal-sm": "0 0 0 1px hsl(var(--border))",
-        brutal: "0 0 0 1px hsl(var(--border)), 0 10px 28px -12px rgba(0, 0, 0, 0.55)",
-        "brutal-lg": "0 0 0 1px hsl(var(--border)), 0 18px 42px -14px rgba(0, 0, 0, 0.65)",
-        "brutal-pop": "0 0 0 1px hsl(var(--primary) / 0.45), 0 0 20px -6px hsl(var(--primary) / 0.25)",
-        "brutal-pop-sm": "0 0 0 1px hsl(var(--primary) / 0.35)",
+        "brutal-sm": "var(--shadow-sm)",
+        brutal: "var(--shadow-md)",
+        "brutal-lg": "var(--shadow-lg)",
+        "brutal-pop": "var(--shadow-pop)",
+        "brutal-pop-sm": "var(--shadow-pop-sm)",
       },
       keyframes: {
         "accordion-down": {

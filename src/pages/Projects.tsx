@@ -8,12 +8,16 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { ProjectCategory, ProjectItem } from "@/data/projects";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
+import { useUiStyle } from "@/components/UiStyleProvider";
 
 type FilterOption = "All" | ProjectCategory;
 
 const FILTERS: FilterOption[] = ["All", "AI & ML", "Full-Stack", "Web"];
 
 const Projects = () => {
+  const { uiStyle } = useUiStyle();
+  const isAscii = uiStyle === "ascii";
+  const isBrutal = uiStyle === "neobrutalist";
   const { content } = usePortfolioData();
   const { projects } = content;
   const [searchParams, setSearchParams] = useSearchParams();
@@ -60,13 +64,17 @@ const Projects = () => {
     <div className="min-h-screen">
       <Nav />
 
-      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <main id="main-content" className="max-w-6xl mx-auto px-3.5 sm:px-6 pt-[72px] sm:pt-28 pb-16 sm:pb-24">
         <section className="animate-fade-in">
-          <div className="mb-6 sm:mb-8 term-window p-5 sm:p-8">
-            <p className="font-mono text-xs text-primary font-bold mb-2">
-              $ ls -la ~/projects
+          <div className="mb-5 sm:mb-8 term-window p-4 sm:p-8">
+            <p className="font-mono text-xs text-primary font-bold mb-1.5 sm:mb-2 uppercase">
+              {isAscii ? "$ ls -la ~/projects" : "Portfolio Showcase"}
             </p>
-            <h1 className="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-3 text-foreground">
+            <h1
+              className={`text-2xl sm:text-5xl font-bold tracking-tight mb-2 sm:mb-3 text-foreground ${
+                isBrutal || isAscii ? "uppercase" : ""
+              }`}
+            >
               Projects
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base max-w-2xl">
@@ -90,13 +98,15 @@ const Projects = () => {
                     key={filter}
                     type="button"
                     onClick={() => setActiveFilter(filter)}
-                    className={`px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all ${
+                    className={`px-3 py-1.5 text-xs font-semibold border transition-all ${
+                      isAscii || isBrutal ? "font-mono font-bold uppercase tracking-wider" : "rounded-md"
+                    } ${
                       isActive
                         ? "border-primary bg-primary text-primary-foreground shadow-brutal-sm"
                         : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
                     }`}
                   >
-                    [{filter}] ({count})
+                    {isAscii ? `[${filter}] (${count})` : `${filter} (${count})`}
                   </button>
                 );
               })}
@@ -107,9 +117,9 @@ const Projects = () => {
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="grep -i title or tech..."
+                placeholder={isAscii ? "grep -i title or tech..." : "Search projects or tech..."}
                 aria-label="Search projects"
-                className="pl-9 pr-9 font-mono text-xs"
+                className={`pl-9 pr-9 ${isAscii ? "font-mono text-xs" : "text-sm"}`}
               />
               {searchQuery && (
                 <button
