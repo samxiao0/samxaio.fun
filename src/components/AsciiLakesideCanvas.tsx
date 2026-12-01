@@ -2397,7 +2397,7 @@ export function AsciiLakesideCanvas() {
                 {"\n"}
                 <span className="ln">5</span>    glow <span className="op">=</span> <span className="fn">campfire_radial</span>(x, y, stoke=<span className="live-val">{hud.fireBoost}</span>, temp=<span className="live-val">{hud.metricStr}</span>)
                 {"\n"}
-                <span className="ln">6</span>    <span className="kw">return</span> <span className="fn">quantize_ascii</span>(peaks <span class="op">+</span> glow, particles=<span className="live-val">{hud.partCount}</span>)
+                <span className="ln">6</span>    <span className="kw">return</span> <span className="fn">quantize_ascii</span>(peaks <span className="op">+</span> glow, particles=<span className="live-val">{hud.partCount}</span>)
               </pre>
             )}
             {scene === "forest" && (

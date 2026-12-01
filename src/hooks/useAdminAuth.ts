@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import {
+  getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from "firebase/auth";
@@ -23,6 +25,11 @@ export function useAdminAuth() {
       setLoading(false);
       return;
     }
+
+    getRedirectResult(auth).catch((err: unknown) => {
+      const message = err instanceof Error ? err.message : "Failed to complete Google sign-in.";
+      setAuthError(message);
+    });
 
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser && !isAuthorizedEmail(currentUser.email)) {
@@ -57,6 +64,14 @@ export function useAdminAuth() {
         );
       }
     } catch (err: unknown) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: string }).code)
+          : "";
+      if (code === "auth/popup-blocked") {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       const message = err instanceof Error ? err.message : "Failed to sign in with Google.";
       setAuthError(message);
     }

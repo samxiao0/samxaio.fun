@@ -90,7 +90,7 @@ const Admin = () => {
                 onClick={signInWithGoogle}
                 disabled={!isConfigured}
               >
-                Sign in with Google ({ALLOWED_ADMIN_EMAIL})
+                Sign in with Google
               </Button>
             </CardContent>
           </Card>
