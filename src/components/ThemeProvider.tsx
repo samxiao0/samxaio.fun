@@ -25,25 +25,44 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 export function ThemeProvider({
   children,
   defaultTheme = "light",
-  storageKey = "samxiao-tui-theme",
+  storageKey = "samxiao-color-theme",
   ...props
 }: ThemeProviderProps) {
-  // Always open a fresh page load in defaultTheme ("light"); Sun/Moon toggle still works in-session.
-  const [theme, setTheme] = useState<Theme>(defaultTheme);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return defaultTheme;
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
+  }, [theme]);
+
+  const setTheme = (next: Theme) => {
+    setThemeState(next);
     try {
-      localStorage.removeItem(storageKey);
+      localStorage.setItem(storageKey, next);
     } catch {
       // ignore storage errors
     }
-  }, [theme, storageKey]);
+  };
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setThemeState((prev) => {
+      const next: Theme = prev === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   };
 
   const value: ThemeProviderState = {

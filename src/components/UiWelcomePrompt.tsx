@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowRight, Layers, Sparkles, Terminal, X } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
 import { type UiStyle, useUiStyle } from "@/components/UiStyleProvider";
 
 const PERSONAS: Array<{
@@ -44,7 +43,6 @@ const PERSONAS: Array<{
 
 export default function UiWelcomePrompt() {
   const { needsUiPick, pickInitialUi, dismissUiPrompt } = useUiStyle();
-  const { setTheme } = useTheme();
   const { pathname } = useLocation();
 
   // Only show onboarding chooser on the home page
@@ -64,9 +62,6 @@ export default function UiWelcomePrompt() {
   if (!isActive) return null;
 
   const handleChoose = (style: UiStyle) => {
-    if (style === "ascii") {
-      setTheme("dark");
-    }
     pickInitialUi(style);
   };
 
