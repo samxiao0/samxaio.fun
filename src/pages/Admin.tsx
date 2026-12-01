@@ -9,7 +9,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTreasureHunt } from "@/components/TreasureHuntContext";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
-import { ALLOWED_ADMIN_EMAIL } from "@/lib/firebase";
 import {
   saveProfileToFirestore,
   saveProjectsToFirestore,
@@ -34,8 +33,8 @@ const Admin = () => {
     window.setTimeout(() => setNotice(null), 5000);
   };
 
-  // Stealth guard: hide the vault behind 404 unless unlocked via the 3-step treasure hunt or already signed in
-  if (!loading && !vaultUnlocked && !isAuthenticated) {
+  // Strict stealth guard: hidden behind 404 unless unlocked via the treasure hunt
+  if (!loading && !vaultUnlocked) {
     return <NotFound />;
   }
 
@@ -62,7 +61,7 @@ const Admin = () => {
               </div>
               <CardTitle className="uppercase">Owner Vault</CardTitle>
               <CardDescription className="text-muted-foreground font-mono text-xs font-bold uppercase">
-                Restricted strictly to {ALLOWED_ADMIN_EMAIL}
+                Restricted strictly to authorized owner Google account
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-6 space-y-4">

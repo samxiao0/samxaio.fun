@@ -31,11 +31,11 @@ Performance controls built directly into the Studio bar:
 - **Precomputed LUTs (`src/lib/asciiNoise.ts`):** Cached FBM noise textures & 256-entry `GAMMA_LUT` + glyph atlas blitter
 
 ### 3. CMS, Search, SEO & Hidden Treasure Hunt
-- **Firestore CMS + Google Auth (`/admin`):** Live editing for Profile, Projects, and Resume data stored in Cloud Firestore, restricted strictly to the owner email.
+- **Firestore CMS + Google Auth (Treasure-Unlocked):** Live editing for Profile, Projects, and Resume data stored in Cloud Firestore, strictly gated behind the 5-step Treasure Hunt and owner Google Auth.
 - **GitHub Media Storage API (`api/github-upload.ts`):** Vercel serverless endpoint verifying Firebase ID tokens before committing uploaded assets directly to GitHub.
 - **Projects Directory (`/projects`):** Search (`grep`), category filters (`All`, `AI & ML`, `Full-Stack`, `Web`), and interactive `ProjectDetailModal`.
 - **Command Palette (`⌘K`):** Fast keyboard navigation across pages, projects, UI modes, theme toggle, and email copy.
-- **5-Step Easter Egg Hunt (`TreasureHuntContext`):** Interactive hidden terminal puzzle unlocking the secret vault route (`/vault-2244`).
+- **5-Step Easter Egg Hunt (`TreasureHuntContext`):** Interactive hidden terminal puzzle unlocking an ephemeral session-only Owner Vault route (zero hardcoded URLs or plaintext PINs).
 - **Mobile & SEO Ready:** Responsive root font scaling (`< 640px`), print-ready `/resume`, OpenGraph/Twitter meta tags, and JSON-LD `Person` / `WebSite` schema in `index.html`.
 
 ---

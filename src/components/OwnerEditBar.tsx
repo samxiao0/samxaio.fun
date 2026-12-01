@@ -1,13 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { Edit3, LogOut } from "lucide-react";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
-import { SECRET_VAULT_ROUTE } from "@/components/TreasureHuntContext";
+import { useTreasureHunt } from "@/components/TreasureHuntContext";
 
 const OwnerEditBar = () => {
   const { isAuthenticated, user, logout } = useAdminAuth();
+  const { vaultUnlocked, vaultRoute } = useTreasureHunt();
   const { pathname } = useLocation();
 
-  if (!isAuthenticated || pathname === SECRET_VAULT_ROUTE) {
+  if (!isAuthenticated || !vaultUnlocked || !vaultRoute || pathname === vaultRoute) {
     return null;
   }
 
@@ -18,7 +19,7 @@ const OwnerEditBar = () => {
           ROOT: {user?.email}
         </span>
         <Link
-          to={SECRET_VAULT_ROUTE}
+          to={vaultRoute}
           className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase hover:opacity-90 transition-opacity"
         >
           <Edit3 className="w-3 h-3" />

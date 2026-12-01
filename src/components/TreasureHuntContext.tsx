@@ -3,8 +3,30 @@ import { useNavigate } from "react-router-dom";
 import { ChevronDown, ChevronUp, Compass, KeyRound, LockOpen, ShieldCheck, X } from "lucide-react";
 
 const VAULT_UNLOCK_KEY = "samxiao_vault_unlocked";
-export const SECRET_VAULT_ROUTE = "/vault-2244";
-const SECRET_DIGITS = [2, 2, 4, 4];
+const VAULT_PATH_KEY = "samxiao_vault_path";
+const CIPHER_DIGEST =
+  (import.meta.env.VITE_VAULT_HASH as string | undefined) ||
+  "05edaff204fab146e5e1ead91438758fa91b52737e3cf3334c026bba09e5cd67";
+
+async function verifyCipherCode(code: string): Promise<boolean> {
+  const envPin = import.meta.env.VITE_VAULT_PIN as string | undefined;
+  if (envPin) {
+    return code === envPin.trim();
+  }
+  const encoded = new TextEncoder().encode(`samxiao-vault:${code}`);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
+  const hashHex = Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  return hashHex === CIPHER_DIGEST;
+}
+
+function generateSessionVaultPath(): string {
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  const token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `/gate-${token}`;
+}
 
 const CONFETTI_COLORS = ["bg-term-green", "bg-term-amber", "bg-term-cyan", "bg-term-rose", "bg-primary"];
 
@@ -21,6 +43,7 @@ export type HuntStage = 0 | 1 | 2 | 3 | 4;
 interface TreasureHuntContextValue {
   stage: HuntStage;
   vaultUnlocked: boolean;
+  vaultRoute: string | null;
   registerFooterTap: () => void;
   registerNavTap: (e: React.MouseEvent) => void;
   registerMusicTap: () => void;
@@ -31,6 +54,7 @@ interface TreasureHuntContextValue {
 const TreasureHuntContext = createContext<TreasureHuntContextValue>({
   stage: 0,
   vaultUnlocked: false,
+  vaultRoute: null,
   registerFooterTap: () => undefined,
   registerNavTap: () => undefined,
   registerMusicTap: () => undefined,
@@ -65,9 +89,22 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
   const [vaultUnlocked, setVaultUnlocked] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem(VAULT_UNLOCK_KEY) === "true";
+      return (
+        sessionStorage.getItem(VAULT_UNLOCK_KEY) === "true" &&
+        Boolean(sessionStorage.getItem(VAULT_PATH_KEY))
+      );
     } catch {
       return false;
+    }
+  });
+  const [vaultRoute, setVaultRoute] = useState<string | null>(() => {
+    try {
+      if (sessionStorage.getItem(VAULT_UNLOCK_KEY) === "true") {
+        return sessionStorage.getItem(VAULT_PATH_KEY);
+      }
+      return null;
+    } catch {
+      return null;
     }
   });
 
@@ -178,20 +215,30 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
     window.setTimeout(() => setConfetti([]), 900);
   };
 
-  const handleUnlockSubmit = (e: React.FormEvent) => {
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const matchesCode = digits.every((d, idx) => d === SECRET_DIGITS[idx]);
-    if (matchesCode && armed) {
+    if (!armed) {
+      setWrongAttempt(true);
+      window.setTimeout(() => setWrongAttempt(false), 900);
+      return;
+    }
+
+    const code = digits.join("");
+    const matchesCode = await verifyCipherCode(code);
+    if (matchesCode) {
+      const nextRoute = vaultRoute || generateSessionVaultPath();
       try {
         sessionStorage.setItem(VAULT_UNLOCK_KEY, "true");
+        sessionStorage.setItem(VAULT_PATH_KEY, nextRoute);
       } catch {
         // ignore storage errors
       }
+      setVaultRoute(nextRoute);
       setVaultUnlocked(true);
       fireCelebration();
       window.setTimeout(() => {
         resetHunt();
-        navigate(SECRET_VAULT_ROUTE);
+        navigate(nextRoute);
       }, 450);
     } else {
       setWrongAttempt(true);
@@ -206,6 +253,7 @@ export function TreasureHuntProvider({ children }: { children: React.ReactNode }
       value={{
         stage,
         vaultUnlocked,
+        vaultRoute,
         registerFooterTap,
         registerNavTap,
         registerMusicTap,

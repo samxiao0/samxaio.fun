@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import BackgroundMusic from "@/components/BackgroundMusic";
 import SeoHead from "@/components/SeoHead";
-import { TreasureHuntProvider, SECRET_VAULT_ROUTE } from "@/components/TreasureHuntContext";
+import { TreasureHuntProvider, useTreasureHunt } from "@/components/TreasureHuntContext";
 import OwnerEditBar from "@/components/OwnerEditBar";
 import CommandPalette from "@/components/CommandPalette";
 import BackToTop from "@/components/BackToTop";
@@ -53,6 +53,24 @@ const ShellFrame = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+const AppRoutes = () => {
+  const { vaultUnlocked, vaultRoute } = useTreasureHunt();
+
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/resume" element={<Resume />} />
+        {vaultUnlocked && vaultRoute && <Route path={vaultRoute} element={<Admin />} />}
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider defaultTheme="light">
@@ -73,18 +91,7 @@ const App = () => (
                 <BackToTop />
                 <OwnerEditBar />
                 <div className="flex-grow">
-                  <Suspense fallback={<RouteFallback />}>
-                    <Routes>
-                      <Route path="/" element={<Index />} />
-                      <Route path="/projects" element={<Projects />} />
-                      <Route path="/about" element={<About />} />
-                      <Route path="/resume" element={<Resume />} />
-                      <Route path={SECRET_VAULT_ROUTE} element={<Admin />} />
-                      <Route path="/admin" element={<Admin />} />
-                      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                      <Route path="*" element={<NotFound />} />
-                    </Routes>
-                  </Suspense>
+                  <AppRoutes />
                 </div>
                 <Footer />
               </ShellFrame>

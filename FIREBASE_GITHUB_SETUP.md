@@ -39,6 +39,6 @@ There is no visible login link anywhere on the site:
 2. **Navbar Crown:** Click the yellow **`SAMXIAO`** logo in the **Navbar** **3 times**.
 3. **Audio Cipher:** Tap the yellow **`BGM` / expand** button on the bottom-right **Music dock** **2 times**.
 4. **Secret Command:** Open **`⌘K`** (or click the search button in the Navbar), type **`treasure`**, and select **`X Marks the Spot`**.
-5. **Vault Lock:** Dial or type the 4-digit cipher **`2244`**, toggle **`Arm Security Latch`** to `ON`, and click **`Open Owner Vault`** to unlock `/vault-2244`.
+5. **Vault Lock:** Dial your secret 4-digit cipher (configurable via `VITE_VAULT_PIN`), toggle **`Arm Security Latch`** to `ON`, and click **`Open Owner Vault`** to unlock your dynamic session vault route.
 6. Sign in with Google (`syedsame2244@gmail.com`). Any other Google account is automatically rejected and signed out.
 7. On first login, click **"Sync Defaults to Firestore"** to populate Firestore with your current site data.
