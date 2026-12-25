@@ -1,0 +1,341 @@
+.poster {
+  --pink: #ff619e;
+  --lime: #adff51;
+  --paper: #fffbed;
+  --heavy: "Archivo Black", Arial, sans-serif;
+  background-color: #ffda00;
+  background-image:
+    linear-gradient(#55380014 1px, transparent 1px),
+    linear-gradient(90deg, #55380014 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #080808;
+  font:
+    17px/1.55 Inter,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.poster * {
+  animation: none !important;
+  transition: none !important;
+}
+.poster .wrap {
+  width: min(90%, 1280px);
+  margin: auto;
+}
+.poster header {
+  border-bottom: 3px solid;
+  background: #ffda00;
+}
+.poster :is(.bar, nav, .brand, .row, .actions, .tags, .btn, .strip) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.poster :is(.bar, .row) {
+  justify-content: space-between;
+}
+.poster .bar {
+  padding: 16px 0;
+}
+.poster .brand {
+  font: 24px var(--heavy);
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  gap: 8px;
+}
+.brand svg {
+  background: #080808;
+  color: #ffda00;
+  padding: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.poster a,
+.poster button {
+  font-weight: 800;
+  color: inherit;
+  text-decoration: none;
+}
+.poster a:hover,
+.poster nav .active,
+.poster button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.poster nav {
+  gap: clamp(15px, 3vw, 50px);
+}
+.poster :focus-visible:not(main) {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 7px #002198;
+}
+.poster main:focus {
+  outline: none;
+}
+.poster .skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.poster .skip:focus {
+  top: 6px;
+  left: 6px;
+}
+.poster .hero,
+.poster .intro {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  align-items: center;
+  padding-block: clamp(36px, 5vw, 86px);
+}
+.poster .intro {
+  padding-block: 18px;
+}
+.poster .art {
+  width: 100%;
+  max-width: 570px;
+  margin: auto;
+}
+.poster :is(h1, h2, h3) {
+  font-family: var(--heavy);
+  font-weight: 400;
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+.poster h1 {
+  font-size: min(13vw, 176px);
+}
+.poster .hero h1 {
+  font-size: min(7.55vw, 107px);
+  line-height: 0.91;
+}
+.poster h1 span {
+  color: #243de3;
+}
+.poster h2 {
+  font-size: clamp(30px, 4.4vw, 64px);
+  margin: 40px 0 20px;
+}
+.poster h3 {
+  font-size: clamp(23px, 2.3vw, 36px);
+  margin: 20px 0 10px;
+}
+.poster p {
+  max-width: 65ch;
+  margin: 14px 0;
+}
+.poster .hero p {
+  font-weight: 700;
+  margin-top: 24px;
+}
+.poster .label,
+.poster .strip {
+  font: bold clamp(14px, 1.35vw, 21px) monospace;
+  text-transform: uppercase;
+}
+.poster .label {
+  display: inline-block;
+  background: var(--pink);
+  padding: 7px 14px;
+  border: 3px solid;
+  transform: rotate(-3deg);
+  margin-bottom: 26px;
+}
+.poster .actions {
+  margin: 24px 0;
+}
+.poster .btn,
+.poster input {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  background: #090909;
+  color: white;
+  border: 3px solid black;
+  padding: 12px 20px;
+  border-radius: 0;
+  justify-content: center;
+}
+.poster input,
+.poster [aria-pressed="false"] {
+  background: var(--paper);
+  color: black;
+}
+.poster input::placeholder {
+  color: #555;
+}
+.poster .btn:hover {
+  background: var(--lime);
+  color: black;
+  text-decoration: none;
+}
+.poster .strip,
+.poster footer {
+  background: #080808;
+  color: white;
+  padding: 22px 4%;
+  justify-content: center;
+}
+.poster .strip span:before {
+  content: "✳";
+  margin-right: 14px;
+  color: var(--pink);
+}
+.poster .strip span:nth-child(even):before {
+  color: var(--lime);
+}
+.poster section {
+  padding-block: 48px 80px;
+  min-height: 72vh;
+}
+.poster .row h2 {
+  margin: 0;
+}
+.poster .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+.poster article,
+.poster dialog {
+  border: 3px solid black;
+  padding: clamp(18px, 2vw, 36px);
+  background: var(--paper);
+  margin-bottom: 14px;
+  box-shadow: 6px 6px black;
+}
+.poster .cards article {
+  background: var(--pink);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.poster .cards article:nth-child(3n + 2) {
+  background: #203cd4;
+  color: white;
+}
+.poster .cards article:nth-child(3n) {
+  background: var(--lime);
+}
+.poster article .row {
+  width: 100%;
+  font: 700 15px monospace;
+  border-bottom: 2px solid;
+  padding-bottom: 14px;
+}
+.poster .tags {
+  gap: 7px;
+  margin: 18px 0 26px;
+}
+.poster .tags li {
+  border: 2px solid;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font: bold 14px/1.4 monospace;
+}
+.poster .cards .btn {
+  margin-top: auto;
+}
+.poster dialog {
+  margin: auto;
+  max-width: min(92%, 740px);
+  max-height: 88dvh;
+  color: black;
+}
+.poster dialog::backdrop {
+  background: #000b;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.poster .points {
+  list-style: disc;
+  padding-left: 22px;
+  margin-block: 16px;
+}
+.poster footer {
+  padding-bottom: 90px;
+}
+@media (max-width: 800px) {
+  .poster nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    font-size: clamp(12px, 3.45vw, 16px);
+    gap: 4px;
+  }
+  .poster nav a {
+    padding-block: 7px;
+  }
+  .poster .hero,
+  .poster .intro {
+    grid-template-columns: 100%;
+  }
+  .poster .hero h1 {
+    font-size: 13.4vw;
+  }
+  .poster .art {
+    width: min(80%, 360px);
+  }
+  .poster .strip {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .poster section {
+    padding-top: 32px;
+  }
+  .poster .btn {
+    padding: 10px 13px;
+  }
+}
+@media print {
+  .poster header,
+  .poster footer,
+  .poster .btn,
+  .music-controls {
+    display: none !important;
+  }
+  .poster,
+  .poster article {
+    background: white;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+  .poster article {
+    break-inside: avoid;
+  }
+  .poster h1,
+  .poster h2 {
+    font-size: 20pt;
+  }
+}
+.poster .bar nav {
+  gap: clamp(16px, 2.5vw, 40px);
+}
+@media (max-width: 900px) {
+  .poster .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    font: bold clamp(12px, 3.5vw, 16px) Arial, sans-serif;
+  }
+  .poster .bar nav a {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .poster .hero .actions {
+    gap: 10px;
+    font-size: 15px;
+  }
+}

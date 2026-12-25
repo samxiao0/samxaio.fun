@@ -7,6 +7,7 @@ interface RouteSeo {
 }
 
 const ROUTE_META: Record<string, RouteSeo> = {
+  "/contact": {title:"Contact | SAMXIAO",description:"Get in touch with Syed Mohammad Sameer."},
   "/": {
     title: "SAMXIAO | Syed Mohammad Sameer — AI & Full-Stack Developer",
     description:

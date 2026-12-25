@@ -7,11 +7,6 @@ import {
   FileText,
   FolderGit2,
   Home,
-  Layers,
-  Moon,
-  Sparkles,
-  Sun,
-  Terminal,
   User,
 } from "lucide-react";
 import {
@@ -24,8 +19,6 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { useTheme } from "@/components/ThemeProvider";
-import { useUiStyle } from "@/components/UiStyleProvider";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 import { useTreasureHunt } from "@/components/TreasureHuntContext";
 
@@ -39,8 +32,6 @@ const CommandPalette = () => {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
-  const { setUiStyle } = useUiStyle();
   const { content } = usePortfolioData();
   const { stage, advanceFromCommand } = useTreasureHunt();
 
@@ -88,6 +79,7 @@ const CommandPalette = () => {
         </CommandEmpty>
 
         <CommandGroup heading="Pages">
+          <CommandItem onSelect={() => go("/contact")}>Contact</CommandItem>
           <CommandItem onSelect={() => go("/")}>
             <Home className="mr-2" />
             <span>Home</span>
@@ -147,47 +139,6 @@ const CommandPalette = () => {
           <CommandItem onSelect={copyEmail}>
             {copied ? <Check className="mr-2" /> : <Copy className="mr-2" />}
             <span>{copied ? "Copied Email!" : `Copy Email (${content.profile.email})`}</span>
-          </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              toggleTheme();
-              setOpen(false);
-            }}
-          >
-            {theme === "dark" ? <Sun className="mr-2" /> : <Moon className="mr-2" />}
-            <span>Switch to {theme === "dark" ? "Light" : "Dark"} Mode</span>
-          </CommandItem>
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        <CommandGroup heading="Interface Style">
-          <CommandItem
-            onSelect={() => {
-              setUiStyle("minimal");
-              setOpen(false);
-            }}
-          >
-            <Sparkles className="mr-2" />
-            <span>UI Style: Minimal (Default)</span>
-          </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              setUiStyle("neobrutalist");
-              setOpen(false);
-            }}
-          >
-            <Layers className="mr-2" />
-            <span>UI Style: Neo-Brutalist</span>
-          </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              setUiStyle("ascii");
-              setOpen(false);
-            }}
-          >
-            <Terminal className="mr-2" />
-            <span>UI Style: Clean Dark ASCII TUI</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>

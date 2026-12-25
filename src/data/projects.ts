@@ -63,7 +63,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "portfolio-website",
     title: "Portfolio Website",
     description:
-      "Responsive personal portfolio built with Vite, React, TypeScript, and Tailwind CSS featuring dark/light theming and clean project showcases.",
+      "Responsive personal portfolio built with Vite, React, TypeScript, and Tailwind CSS featuring custom SVG artwork and searchable project showcases.",
     image: "/Screenshot 2026-05-24 141240.png",
     category: "Web",
     status: "Live",
